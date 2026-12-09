@@ -1,10 +1,14 @@
 """HTTP entry point. POST /process: one thread in, one ticket out."""
+import json
 import logging
 import os
 import time
 from collections import OrderedDict
+from pathlib import Path
 
 from fastapi import Body, FastAPI
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from .pipeline import process
 
@@ -17,6 +21,22 @@ app = FastAPI(title="Trackaroo Service Desk Agent")
 # Recent results, newest last, for the cockpit. In memory only.
 RECENT: "OrderedDict[str, dict]" = OrderedDict()
 MAX_RECENT = 500
+
+STATIC = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+def _seed_demo():
+    """Load the saved dev-set run so the cockpit is not empty after a restart.
+    Set SEED_DEMO=0 to start with an empty queue."""
+    if os.getenv("SEED_DEMO", "1") == "0" or not (STATIC / "demo.json").exists():
+        return
+    for item in reversed(json.loads((STATIC / "demo.json").read_text(encoding="utf-8"))["items"]):
+        item["demo"] = True
+        RECENT[item["ticket"]["thread_id"]] = item
+
+
+_seed_demo()
 
 
 def _fallback_ticket(thread: dict, err: str) -> dict:
@@ -31,6 +51,23 @@ def _fallback_ticket(thread: dict, err: str) -> dict:
         "injection_detected": False, "needs_human": True,
         "usage": {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0},
     }
+
+
+@app.get("/")
+async def landing():
+    page = STATIC / "index.html"
+    return FileResponse(page) if page.exists() else RedirectResponse("/app")
+
+
+@app.get("/app")
+async def cockpit():
+    return FileResponse(STATIC / "app.html")
+
+
+@app.get("/api/samples")
+async def samples():
+    """Unlabelled dev threads the cockpit can send through the agent live."""
+    return json.loads((STATIC / "samples.json").read_text(encoding="utf-8"))
 
 
 @app.get("/health")
@@ -49,7 +86,7 @@ async def process_thread(thread: dict = Body(...)):
     u = ticket["usage"]
     log.info("%s intent=%s calls=%d tokens=%d %.1fs", ticket["thread_id"], ticket["intent"], u["llm_calls"],
              u["prompt_tokens"] + u["completion_tokens"], time.perf_counter() - t0)
-    RECENT[ticket["thread_id"]] = {"thread": thread, "ticket": ticket, "debug": debug}
+    RECENT[ticket["thread_id"]] = {"thread": thread, "ticket": ticket, "debug": debug, "received_at": time.time()}
     RECENT.move_to_end(ticket["thread_id"])
     while len(RECENT) > MAX_RECENT:
         RECENT.popitem(last=False)
