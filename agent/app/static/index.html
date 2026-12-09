@@ -7,32 +7,33 @@
 <meta name="description" content="Saarthi reads your dealership's WhatsApp and SMS in Hinglish, Hindi and English, books service slots, flags angry customers and finds hidden car buyers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Wix+Madefor+Text:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #14182a; --ink2: #23283d; --cream: #f6f1e7; --paper: #fffdf8; --line: #e6dfd0; --muted: #5d6476;
-    --saffron: #ff6a13; --saffron-d: #e2560a; --marigold: #ffb703; --leaf: #1f9d55; --wa: #dcf8c6;
-    --red: #e03131; --purple: #7048e8; --blue: #2f6fed;
-    --display: "Bricolage Grotesque", "Noto Sans Devanagari", Inter, system-ui, sans-serif;
+    /* Trackaroo design system (trackaroo.in): night navy, warm paper, mint accent, peach highlight. */
+    --ink: #0e1017; --ink2: #151820; --cream: #f3efea; --paper: #fffdfb; --line: #e3ddd5; --muted: #565b64;
+    --saffron: #56c9a2; --saffron-d: #00694d; --mint-hi: #75dbb6; --mint-ink: #001910; --marigold: #f4ba87; --leaf: #00694d; --wa: #d9f2e6;
+    --red: #d1453b; --purple: #c882c2; --blue: #2f6fed;
+    --display: "Wix Madefor Display", "Noto Sans Devanagari", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font: 17px/1.6 Inter, "Noto Sans Devanagari", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font: 17px/1.6 "Wix Madefor Text", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   .wrap { width: min(1200px, 92vw); margin: 0 auto; }
   h1, h2, h3 { font-family: var(--display); letter-spacing: -.025em; line-height: 1.02; margin: 0; }
-  .eyebrow { font: 700 13px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--saffron-d); }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; border: 2px solid transparent; }
+  .eyebrow { font: 700 13px "Wix Madefor Text", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--saffron-d); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; border: 2px solid transparent; }
   .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: var(--saffron); color: #fff; box-shadow: 0 10px 30px -10px rgba(255,106,19,.7); }
-  .btn.primary:hover { background: var(--saffron-d); }
+  .btn.primary { background: var(--saffron); color: var(--mint-ink); box-shadow: 0 10px 30px -10px rgba(86,201,162,.6); }
+  .btn.primary:hover { background: var(--mint-hi); }
   .btn.ghost { border-color: currentColor; }
 
   /* ---------- Nav ---------- */
   nav { position: sticky; top: 0; z-index: 10; background: rgba(20,24,42,.92); backdrop-filter: blur(10px); color: #fff; }
   nav .wrap { display: flex; align-items: center; gap: 28px; height: 66px; }
   .logo { display: flex; align-items: center; gap: 10px; font: 800 22px var(--display); text-decoration: none; letter-spacing: -.02em; }
-  .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--saffron); display: grid; place-items: center; font-style: normal; font-size: 18px; }
+  .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--saffron); color: var(--mint-ink); display: grid; place-items: center; font-style: normal; font: 700 18px var(--display); }
   nav .links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; }
   nav .links a { text-decoration: none; color: #c9cede; }
   nav .links a:hover { color: #fff; }
@@ -42,7 +43,7 @@
   .hero { background: var(--ink); color: #fff; overflow: hidden; position: relative; }
   .hero::before { content: "सारथी"; position: absolute; right: -2vw; bottom: -7vw; font: 800 26vw/1 "Noto Sans Devanagari", sans-serif; color: rgba(255,255,255,.035); pointer-events: none; }
   .hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; padding: 84px 0 96px; position: relative; }
-  .hero h1 { font-size: clamp(46px, 6.2vw, 86px); font-weight: 800; }
+  .hero h1 { font-size: clamp(40px, 4.9vw, 70px); font-weight: 700; }
   .hero h1 .hl { color: var(--saffron); }
   .hero h1 .strike { position: relative; white-space: nowrap; }
   .hero h1 .strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 55%; height: .12em; background: var(--marigold); transform: rotate(-3deg); border-radius: 4px; }
@@ -97,20 +98,20 @@
   .case-label { position: absolute; right: 0; top: 18px; font-size: 13px; color: #c9cede; font-weight: 600; }
 
   /* ---------- Marquee ---------- */
-  .marquee { background: var(--saffron); color: #fff; overflow: hidden; white-space: nowrap; padding: 16px 0; font: 700 20px var(--display); }
+  .marquee { background: var(--saffron); color: var(--mint-ink); overflow: hidden; white-space: nowrap; padding: 16px 0; font: 700 20px var(--display); }
   .marquee .track { display: inline-flex; gap: 48px; animation: scroll 45s linear infinite; padding-left: 48px; }
-  .marquee span::after { content: "✦"; margin-left: 48px; color: var(--marigold); }
+  .marquee span::after { content: "✦"; margin-left: 48px; color: var(--saffron-d); }
   @keyframes scroll { to { transform: translateX(-50%); } }
 
   /* ---------- Sections ---------- */
   section { padding: 110px 0; }
   .sec-head { max-width: 780px; margin-bottom: 56px; }
-  .sec-head h2 { font-size: clamp(38px, 4.6vw, 62px); font-weight: 800; margin-top: 14px; }
+  .sec-head h2 { font-size: clamp(38px, 4.6vw, 62px); font-weight: 700; margin-top: 14px; }
   .sec-head p { font-size: 19px; color: var(--muted); margin: 18px 0 0; }
 
   .pain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .pain .c { background: var(--paper); border: 1.5px solid var(--line); border-radius: 24px; padding: 30px; position: relative; overflow: hidden; }
-  .pain .big { font: 800 64px/1 var(--display); color: var(--saffron); letter-spacing: -.04em; }
+  .pain .big { font: 700 64px/1 var(--display); color: var(--saffron-d); letter-spacing: -.04em; }
   .pain h3 { font-size: 25px; margin: 16px 0 10px; }
   .pain p { margin: 0; color: var(--muted); }
   .pain .q { margin-top: 16px; padding: 10px 14px; background: var(--cream); border-radius: 12px; font-style: italic; font-size: 15px; }
@@ -120,7 +121,7 @@
   .how .eyebrow { color: var(--marigold); }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
   .step { background: var(--ink2); border-radius: 22px; padding: 28px 24px; position: relative; border: 1px solid #30364f; }
-  .step::before { counter-increment: s; content: "0" counter(s); font: 800 15px var(--display); color: var(--marigold); }
+  .step::before { counter-increment: s; content: "0" counter(s); font: 700 15px var(--display); color: var(--marigold); }
   .step .ic { font-size: 34px; margin: 14px 0 8px; }
   .step h3 { font-size: 23px; margin-bottom: 8px; }
   .step p { margin: 0; color: #b8bfd0; font-size: 15.5px; }
@@ -132,10 +133,10 @@
   .catch .c p { margin: 0 0 20px; opacity: .9; }
   .catch .c .chip { margin-top: auto; background: rgba(255,255,255,.16); border-radius: 16px; padding: 14px 16px; font-size: 15px; }
   .catch .c .chip b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
-  .catch .c .tag { align-self: flex-start; font: 700 13px Inter; background: rgba(0,0,0,.18); padding: 5px 12px; border-radius: 999px; }
-  .c.red { background: linear-gradient(150deg, #e8432f, #b3172a); }
-  .c.purple { background: linear-gradient(150deg, #7c54f0, #4a25b8); }
-  .c.dark { background: linear-gradient(150deg, #2a3150, #111526); }
+  .catch .c .tag { align-self: flex-start; font: 700 13px "Wix Madefor Text"; background: rgba(0,0,0,.18); padding: 5px 12px; border-radius: 999px; }
+  .c.red { background: linear-gradient(150deg, #e0574c, #a8271e); }
+  .c.purple { background: linear-gradient(150deg, #00805e, #00523c); }
+  .c.dark { background: linear-gradient(150deg, #1e212a, #0e1017); }
 
   /* Calculator */
   .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
@@ -149,7 +150,7 @@
   .field small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 4px; }
   input[type=range] { width: 100%; accent-color: var(--saffron); height: 28px; }
   .out .k { color: #b8bfd0; font-size: 16px; }
-  .out .money { font: 800 clamp(52px, 6vw, 84px)/1 var(--display); color: var(--marigold); margin: 10px 0 6px; letter-spacing: -.03em; }
+  .out .money { font: 700 clamp(52px, 6vw, 84px)/1 var(--display); color: var(--saffron); margin: 10px 0 6px; letter-spacing: -.03em; }
   .out .sub { color: #dfe3ec; font-size: 18px; }
   .out .mini { display: flex; gap: 28px; margin-top: 30px; padding-top: 24px; border-top: 1px solid #30364f; }
   .out .mini div b { display: block; font: 800 34px var(--display); }
@@ -179,12 +180,12 @@
   .points b { display: block; font-family: var(--display); font-size: 19px; margin-bottom: 4px; }
 
   /* Final CTA */
-  .final { background: var(--saffron); color: #fff; text-align: center; padding: 120px 0; position: relative; overflow: hidden; }
-  .final h2 { font-size: clamp(44px, 6vw, 92px); font-weight: 800; }
-  .final p { font-size: 20px; margin: 22px auto 36px; max-width: 640px; color: #fff3e8; }
-  .final .btn.primary { background: var(--ink); box-shadow: 0 14px 34px -12px rgba(0,0,0,.5); }
+  .final { background: var(--saffron); color: var(--mint-ink); text-align: center; padding: 120px 0; position: relative; overflow: hidden; }
+  .final h2 { font-size: clamp(44px, 6vw, 92px); font-weight: 700; }
+  .final p { font-size: 20px; margin: 22px auto 36px; max-width: 640px; color: #0b3b2b; }
+  .final .btn.primary { background: var(--ink); color: var(--cream); box-shadow: 0 14px 34px -12px rgba(0,0,0,.5); }
   .final .btn.ghost { color: #fff; }
-  .final .wheel { position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.25); left: -160px; top: -160px; animation: spin 60s linear infinite; }
+  .final .wheel { position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 2px dashed rgba(0,25,16,.2); left: -160px; top: -160px; animation: spin 60s linear infinite; }
   .final .wheel.r { left: auto; right: -200px; top: auto; bottom: -220px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   footer { background: var(--ink); color: #9aa2b6; padding: 36px 0; font-size: 14px; }
@@ -221,7 +222,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#"><i>🧭</i>Saarthi</a>
+    <a class="logo" href="#"><i>S</i>Saarthi</a>
     <div class="links">
       <a href="#problem">The problem</a><a href="#how">How it works</a><a href="#buyers">Hidden buyers</a><a href="#proof">Results</a>
     </div>

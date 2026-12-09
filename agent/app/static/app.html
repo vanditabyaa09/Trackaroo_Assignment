@@ -6,230 +6,231 @@
 <title>Saarthi · Service Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Wix+Madefor+Text:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Colours and shapes follow the Trackaroo design system (trackaroo.in). */
   :root {
-    --bg: #f4f1ea; --card: #ffffff; --ink: #1d2433; --muted: #5f6675; --line: #e4ded2; --soft: #faf8f3;
-    --brand: #e8590c; --brand-ink: #9c3a05; --brand-bg: #fff1e6;
-    --red: #c92a2a; --red-bg: #fff0f0; --amber: #a86204; --amber-bg: #fff6e0;
-    --green: #237a36; --green-bg: #eafaee; --blue: #1c5fd0; --blue-bg: #eaf1ff;
-    --purple: #6a43d8; --purple-bg: #f3efff; --grey-bg: #eef0f3;
-    --radius: 14px; --shadow: 0 1px 2px rgba(29,36,51,.06), 0 4px 16px rgba(29,36,51,.06);
+    --night: #0e1017; --night-2: #151820; --night-rule: #2a2e36; --on-night: #f4f1ed; --on-night-muted: #999fa9;
+    --bg: #f3efea; --card: #fffdfb; --soft: #f8f5f1; --line: #e3ddd5; --ink: #151820; --muted: #565b64;
+    --mint: #56c9a2; --mint-hi: #75dbb6; --mint-deep: #00694d; --mint-soft: #e2f5ec; --mint-ink: #001910;
+    --peach: #f4ba87; --peach-soft: #fdf0e3; --peach-ink: #8a4b12;
+    --red: #d1453b; --red-ink: #a8271e; --red-soft: #fdecea;
+    --dusk: #c882c2; --dusk-ink: #85397f; --dusk-soft: #f8ecf7;
+    --r-card: 18px; --r-inner: 10px; --r-pill: 999px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --display: "Wix Madefor Display", "Noto Sans Devanagari", system-ui, sans-serif;
+    --body: "Wix Madefor Text", "Noto Sans Devanagari", system-ui, -apple-system, Segoe UI, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
-  body { font: 15px/1.5 Inter, "Noto Sans Devanagari", system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
-  body.hi { font-family: "Noto Sans Devanagari", Inter, system-ui, sans-serif; }
+  body { font: 16px/1.5 var(--body); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; margin: 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
 
-  /* ---------- Top bar ---------- */
-  header.top { display: flex; align-items: center; gap: 18px; padding: 12px 20px; background: var(--ink); color: #fff; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; }
-  .logo .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); display: grid; place-items: center; font-size: 18px; }
-  .logo small { display: block; font-weight: 500; font-size: 12px; color: #b9c0cf; letter-spacing: 0; }
-  .stats { display: flex; gap: 10px; margin-left: 8px; flex: 1; overflow-x: auto; }
-  .stat { background: rgba(255,255,255,.08); border-radius: 12px; padding: 6px 14px; white-space: nowrap; border: 1px solid transparent; }
-  .stat b { font-size: 20px; font-weight: 800; margin-right: 6px; }
-  .stat span { font-size: 13px; color: #d4d9e3; }
-  .stat.red { background: rgba(255,90,90,.18); border-color: rgba(255,120,120,.35); }
-  .top-actions { display: flex; gap: 10px; align-items: center; }
-  .btn-new { background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; white-space: nowrap; }
-  .btn-new:hover { background: #d94f06; }
-  .lang { display: flex; background: rgba(255,255,255,.1); border-radius: 10px; padding: 3px; }
-  .lang button { border: 0; background: transparent; color: #d4d9e3; padding: 5px 10px; border-radius: 8px; font-weight: 600; font-size: 13px; }
-  .lang button.on { background: #fff; color: var(--ink); }
+  /* ---------- Top bar: one line of what matters ---------- */
+  header.top { height: 64px; display: flex; align-items: center; gap: 22px; padding: 0 22px; background: var(--night); color: var(--on-night); }
+  .logo { display: flex; align-items: center; gap: 11px; white-space: nowrap; }
+  .logo .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--mint); color: var(--mint-ink); display: grid; place-items: center; font: 700 18px var(--display); }
+  .logo b { font: 600 19px var(--display); display: block; line-height: 1.1; }
+  .logo small { color: var(--on-night-muted); font-size: 12.5px; }
+  .summary { display: flex; gap: 8px; margin-left: 10px; }
+  .summary button { border: 1px solid var(--night-rule); background: var(--night-2); color: var(--on-night); border-radius: var(--r-pill); padding: 6px 14px; font-size: 14.5px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .summary button b { font: 600 17px var(--display); }
+  .summary .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .summary button:hover { border-color: var(--on-night-muted); }
+  .top-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .lang { display: flex; background: var(--night-2); border: 1px solid var(--night-rule); border-radius: var(--r-pill); padding: 3px; }
+  .lang button { border: 0; background: transparent; color: var(--on-night-muted); padding: 5px 13px; border-radius: var(--r-pill); font-weight: 600; font-size: 14px; }
+  .lang button.on { background: var(--on-night); color: var(--night); }
+  .try { border: 1px solid var(--night-rule); background: transparent; color: var(--on-night); border-radius: var(--r-pill); padding: 7px 15px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .try:hover { border-color: var(--mint); color: var(--mint-hi); }
 
   /* ---------- Layout ---------- */
-  main.grid { display: grid; grid-template-columns: 360px minmax(0, 1fr) 400px; gap: 16px; padding: 16px 20px; height: calc(100vh - 62px - 34px); }
-  .panel { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; }
+  main.grid { display: grid; grid-template-columns: 330px minmax(0, 1fr) 380px; gap: 16px; padding: 16px 20px; height: calc(100vh - 64px - 32px); }
+  .panel { background: var(--card); border-radius: var(--r-card); border: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
   .scroll { overflow-y: auto; min-height: 0; position: relative; }
 
-  /* ---------- Queue ---------- */
-  .q-head { padding: 14px 14px 10px; border-bottom: 1px solid var(--line); }
-  .search { width: 100%; padding: 10px 12px 10px 36px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f6675' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50% no-repeat; outline: none; }
-  .search:focus { border-color: var(--brand); background-color: #fff; }
-  .tabs { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-  .tab { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  .tab b { color: var(--ink); margin-left: 3px; }
-  .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .tab.on b { color: #fff; }
-  .section-title { position: sticky; top: 0; z-index: 1; background: rgba(255,255,255,.96); backdrop-filter: blur(4px); padding: 12px 16px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .section-title .dot { width: 8px; height: 8px; border-radius: 50%; }
-  body.hi .section-title { text-transform: none; letter-spacing: 0; font-size: 13px; }
-  .card { display: block; width: calc(100% - 20px); margin: 4px 10px; text-align: left; border: 1.5px solid transparent; background: var(--soft); border-radius: 12px; padding: 11px 12px 11px 14px; position: relative; overflow: hidden; }
-  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--tone, var(--line)); }
-  .card:hover { background: #fff; border-color: var(--line); }
-  .card.sel { background: #fff; border-color: var(--ink); box-shadow: var(--shadow); }
-  .card.isdone { opacity: .55; }
-  .card .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .card .name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card .time { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .card .line { font-size: 14px; color: var(--ink); margin-top: 2px; }
-  .card .car { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
-  .pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
-  .pill { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--grey-bg); color: var(--muted); white-space: nowrap; }
-  .pill.red { background: var(--red-bg); color: var(--red); } .pill.amber { background: var(--amber-bg); color: var(--amber); }
-  .pill.green { background: var(--green-bg); color: var(--green); } .pill.blue { background: var(--blue-bg); color: var(--blue); }
-  .pill.purple { background: var(--purple-bg); color: var(--purple); } .pill.brand { background: var(--brand-bg); color: var(--brand-ink); }
-  .pill.new { background: var(--brand); color: #fff; }
-  .empty { padding: 30px 20px; text-align: center; color: var(--muted); }
+  /* ---------- List ---------- */
+  .list-head { padding: 14px 14px 10px; }
+  .search { width: 100%; padding: 11px 14px 11px 38px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23565b64' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 14px 50% no-repeat; outline: none; }
+  .search:focus { border-color: var(--mint); background-color: #fff; }
+  .group { padding: 14px 18px 6px; font: 600 14px var(--display); color: var(--muted); display: flex; align-items: center; gap: 8px; position: sticky; top: 0; background: var(--card); z-index: 1; }
+  .group .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .group button { margin-left: auto; border: 0; background: none; color: var(--mint-deep); font-weight: 600; font-size: 13.5px; }
+  .item { display: block; width: calc(100% - 20px); margin: 3px 10px; text-align: left; border: 1.5px solid transparent; background: transparent; border-radius: 14px; padding: 11px 12px 11px 16px; position: relative; }
+  .item::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; background: var(--strip); }
+  .item:hover { background: var(--soft); }
+  .item.sel { background: var(--soft); border-color: var(--ink); }
+  .item.done { opacity: .5; }
+  .item .r1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .item .nm { font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .tm { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .item .what { font-size: 14.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: var(--r-pill); margin-top: 6px; }
+  .b-red { background: var(--red-soft); color: var(--red-ink); } .b-peach { background: var(--peach-soft); color: var(--peach-ink); }
+  .b-mint { background: var(--mint-soft); color: var(--mint-deep); } .b-dusk { background: var(--dusk-soft); color: var(--dusk-ink); }
+  .b-grey { background: #eeeae4; color: var(--muted); }
+  .empty { padding: 34px 20px; text-align: center; color: var(--muted); }
 
-  /* ---------- Detail ---------- */
-  .detail { padding: 22px 24px 30px; }
-  .who { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-  .who h1 { margin: 0; font-size: 24px; letter-spacing: -.015em; line-height: 1.2; }
-  .who .sub { color: var(--muted); margin-top: 4px; font-size: 14px; }
-  .who .sub b { color: var(--ink); font-weight: 600; }
-  .ticketno { text-align: right; font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .ticketno b { display: block; color: var(--ink); font-size: 15px; }
+  /* ---------- Task (the selected customer) ---------- */
+  .task { padding: 24px 28px 34px; max-width: 760px; }
+  .tip { display: flex; gap: 14px; align-items: flex-start; background: var(--night); color: var(--on-night); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; font-size: 15px; }
+  .tip ol { margin: 4px 0 0; padding-left: 20px; color: #dfe1e6; }
+  .tip b { font-family: var(--display); font-weight: 600; }
+  .tip button { margin-left: auto; border: 0; background: var(--night-2); color: var(--on-night); border-radius: var(--r-pill); padding: 6px 14px; font-weight: 600; white-space: nowrap; }
+  .who h1 { font-size: 28px; line-height: 1.15; }
+  .who .meta { color: var(--muted); margin-top: 5px; font-size: 15px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .who .meta b { color: var(--ink); font-weight: 600; }
+  .story { font-size: 18.5px; line-height: 1.5; margin: 16px 0 0; }
+  .story strong { font-weight: 700; }
 
-  .next { margin-top: 18px; border-radius: var(--radius); padding: 18px 20px; background: var(--tone-bg); border: 1.5px solid var(--tone-line); }
-  .next .label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tone); }
-  body.hi .next .label { text-transform: none; letter-spacing: 0; font-size: 13px; }
-  .next h2 { margin: 4px 0 4px; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
-  .next p { margin: 0; color: var(--ink); font-size: 15px; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-  .act { display: inline-flex; align-items: center; gap: 8px; border-radius: 11px; padding: 10px 16px; font-weight: 700; border: 1.5px solid var(--line); background: #fff; text-decoration: none; font-size: 15px; }
-  .act:hover { border-color: var(--ink); }
-  .act.primary { background: var(--tone); border-color: var(--tone); color: #fff; }
-  .act.primary:hover { filter: brightness(.93); }
-  .act kbd { font: 600 11px Inter, sans-serif; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; opacity: .6; }
+  .todo { margin-top: 20px; border-radius: var(--r-card); padding: 20px 22px 22px; background: var(--tone-soft); border: 1.5px solid var(--tone-line); }
+  .todo .lbl { font: 600 13px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--tone-ink); }
+  body.hi .todo .lbl { text-transform: none; letter-spacing: 0; font-size: 14px; }
+  .todo h2 { font-size: 24px; margin: 4px 0 4px; line-height: 1.25; }
+  .todo p { margin: 0; font-size: 16px; }
+  .msgbox { margin-top: 14px; }
+  .msgbox label { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .msgbox textarea { width: 100%; margin-top: 5px; min-height: 76px; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; resize: vertical; background: #fff; font-size: 15.5px; line-height: 1.45; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 20px; border-radius: var(--r-pill); font-weight: 700; font-size: 16px; text-decoration: none; border: 1.5px solid var(--line); background: #fff; transition: transform .12s var(--ease), filter .12s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.main { background: var(--tone-btn); border-color: var(--tone-btn); color: var(--tone-btn-ink); }
+  .btn.main:hover { filter: brightness(.95); }
+  .btn.done { margin-left: auto; background: var(--ink); border-color: var(--ink); color: #fff; }
+  .more { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 14.5px; }
+  .more button, .more a { border: 0; background: none; padding: 4px 0; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(21,24,32,.3); }
+  .more button:hover, .more a:hover { text-decoration-color: currentColor; }
 
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-  .fact { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
-  .fact .k { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .fact .v { font-size: 15.5px; font-weight: 700; margin-top: 2px; display: flex; align-items: center; gap: 7px; }
-  .fact .v .d { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .note { margin-top: 14px; border-radius: 14px; padding: 13px 16px; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+  .note .ic { font-size: 20px; line-height: 1.2; }
+  .note b { display: block; font-family: var(--display); font-weight: 600; font-size: 16px; }
+  .note.trick { background: var(--red-soft); color: var(--red-ink); }
+  .note.trick p { color: var(--ink); margin: 2px 0 0; }
+  .note.sale { background: var(--dusk-soft); }
+  .note.sale b { color: var(--dusk-ink); }
+  .note.sale q { font-style: italic; }
+  .note.sale button { margin-left: auto; border: 1.5px solid var(--dusk); background: #fff; color: var(--dusk-ink); border-radius: var(--r-pill); padding: 7px 14px; font-weight: 700; white-space: nowrap; }
 
-  .box { margin-top: 16px; border-radius: 12px; padding: 14px 16px; border: 1.5px solid var(--line); }
-  .box h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-  .box p { margin: 0; }
-  .box.warn { background: var(--red-bg); border-color: #f3c2c2; }
-  .box.warn h3 { color: var(--red); }
-  .box.sales { background: var(--purple-bg); border-color: #d9cffb; }
-  .box.sales h3 { color: var(--purple); }
-  .quote { display: block; margin-top: 6px; padding: 6px 10px; background: #fff; border-left: 3px solid var(--purple); border-radius: 6px; font-style: italic; }
-  .why ul { margin: 6px 0 0; padding: 0; list-style: none; }
-  .why li { padding: 5px 0; display: flex; gap: 10px; align-items: baseline; border-top: 1px dashed var(--line); }
-  .why li:first-child { border-top: 0; }
-  .why li .tag { flex: none; font-size: 12px; font-weight: 700; width: 120px; color: var(--muted); }
-  .why mark { padding: 0 4px; border-radius: 4px; }
-  .reply textarea { width: 100%; min-height: 70px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; background: var(--soft); }
-  details.tech { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--soft); }
-  details.tech summary { cursor: pointer; font-weight: 600; color: var(--muted); font-size: 14px; }
-  .steps { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+  .facts { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  .fact { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .fact span { color: var(--muted); }
+  .fact b { font-weight: 600; text-align: right; display: flex; align-items: center; gap: 7px; }
+  .fact .d { width: 9px; height: 9px; border-radius: 50%; }
+
+  details.why { margin-top: 20px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; background: var(--soft); }
+  details.why summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  details.why .sum { margin: 10px 0 6px; font-size: 15px; }
+  .words { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+  .steps { margin: 12px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
   .steps li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
-  .steps .ok { color: var(--green); font-weight: 600; } .steps .bad { color: var(--red); font-weight: 600; }
+  .steps .ok { color: var(--mint-deep); font-weight: 600; } .steps .bad { color: var(--red-ink); font-weight: 600; }
+  .steps .h { color: var(--ink); font-weight: 600; border-top: 0; padding-top: 10px; }
 
   /* ---------- Chat ---------- */
-  .chat-head { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .chat-head h2 { margin: 0; font-size: 16px; }
-  .legend { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-  .legend mark { font-size: 12px; }
-  .chat { padding: 14px 14px 24px; background: #efeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23d9d2c4'/%3E%3C/svg%3E"); flex: 1; border-radius: 0 0 var(--radius) var(--radius); }
-  .daysep { text-align: center; margin: 10px 0; }
-  .daysep span { background: #fff; color: var(--muted); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 8px; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
-  .msg { max-width: 88%; margin: 6px 0; padding: 8px 11px 6px; border-radius: 12px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.08); font-size: 14.5px; white-space: pre-wrap; word-wrap: break-word; }
-  .msg.dealer { margin-left: auto; background: #dcf4d0; }
-  .msg .meta { display: flex; gap: 6px; justify-content: flex-end; align-items: center; font-size: 11px; color: var(--muted); margin-top: 3px; }
-  .msg .kind { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 2px; display: flex; gap: 6px; align-items: center; }
-  .chan { font-size: 10.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; }
-  .chan.whatsapp { background: #d3f5df; color: #1c7c3e; } .chan.sms { background: #e3e8f2; color: #44506a; }
-  mark { background: none; color: inherit; border-radius: 4px; padding: 0 2px; }
-  mark.m-time { background: #d7e6ff; box-shadow: inset 0 -2px #7aa7f5; }
-  mark.m-car { background: #ece9e1; box-shadow: inset 0 -2px #b5ad9a; }
-  mark.m-alert { background: #ffd9d9; box-shadow: inset 0 -2px #f07b7b; }
-  mark.m-sales { background: #e6defd; box-shadow: inset 0 -2px #9d84ee; }
-  mark.m-trick { background: repeating-linear-gradient(-45deg, #ffe1e1 0 6px, #fff3f3 6px 12px); text-decoration: line-through; text-decoration-color: rgba(201,42,42,.55); }
+  .chat-head { padding: 15px 18px 10px; }
+  .chat-head h2 { font-size: 17px; }
+  .chat-head p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+  .chat { padding: 10px 14px 24px; background: #efe9e0; flex: 1; border-radius: 0 0 var(--r-card) var(--r-card); }
+  .day { text-align: center; margin: 12px 0 8px; }
+  .day span { background: var(--card); color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 3px 11px; border-radius: var(--r-pill); }
+  .msg { max-width: 88%; margin: 7px 0; padding: 9px 12px 6px; border-radius: 14px; background: #fff; font-size: 15px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+  .msg.dealer { margin-left: auto; background: #d9f2e6; }
+  .msg .kind { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+  .msg .meta { display: flex; gap: 6px; justify-content: flex-end; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  mark { color: inherit; border-radius: 4px; padding: 0 2px; }
+  mark.m-key { background: #fde3c8; }
+  mark.m-alert { background: #ffd5d0; }
+  mark.m-trick { background: #f3e3e1; text-decoration: line-through; text-decoration-color: var(--red); }
 
-  /* ---------- Footer meter ---------- */
-  footer.meter { height: 34px; display: flex; align-items: center; gap: 18px; padding: 0 20px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); background: #fbfaf6; white-space: nowrap; overflow-x: auto; }
-  footer.meter b { color: var(--ink); }
-  footer .live { display: inline-flex; align-items: center; gap: 6px; }
-  footer .live i { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; box-shadow: 0 0 0 3px rgba(47,179,68,.2); }
+  footer.bar { height: 32px; display: flex; align-items: center; gap: 18px; padding: 0 22px; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow-x: auto; }
+  footer.bar b { color: var(--ink); }
+  footer .live { display: inline-flex; align-items: center; gap: 7px; }
+  footer .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px rgba(86,201,162,.25); }
   footer .keys { margin-left: auto; }
-  footer kbd { font: 600 11px Inter, sans-serif; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  footer kbd { font: 600 11px var(--body); background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
 
-  /* ---------- Modal + toast ---------- */
-  .modal-bg { position: fixed; inset: 0; background: rgba(20,24,33,.45); display: none; align-items: center; justify-content: center; z-index: 20; }
+  /* ---------- "Try a message" modal + toast ---------- */
+  .modal-bg { position: fixed; inset: 0; background: rgba(14,16,23,.55); display: none; align-items: center; justify-content: center; z-index: 20; }
   .modal-bg.show { display: flex; }
-  .modal { background: #fff; border-radius: 18px; width: min(620px, 94vw); max-height: 90vh; overflow: auto; padding: 22px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-  .modal h2 { margin: 0 0 4px; font-size: 21px; }
-  .modal .hint { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
-  .modal label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 5px; }
-  .modal select, .modal input, .modal textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--soft); }
+  .modal { background: var(--card); border-radius: 22px; width: min(600px, 94vw); max-height: 90vh; overflow: auto; padding: 24px 26px; }
+  .modal h2 { font-size: 22px; }
+  .modal .hint { color: var(--muted); margin: 6px 0 16px; }
+  .modal label { display: block; font-weight: 600; font-size: 14.5px; margin: 12px 0 6px; }
+  .modal select, .modal input, .modal textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: var(--soft); }
   .modal textarea { min-height: 110px; resize: vertical; }
-  .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
-  .seg { display: flex; gap: 6px; background: var(--grey-bg); padding: 4px; border-radius: 10px; }
-  .seg button { flex: 1; border: 0; background: transparent; padding: 7px; border-radius: 8px; font-weight: 600; color: var(--muted); }
-  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-  .progress { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--brand-bg); }
+  .seg { display: flex; gap: 6px; background: #eeeae4; padding: 4px; border-radius: var(--r-pill); }
+  .seg button { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: var(--r-pill); font-weight: 600; color: var(--muted); }
+  .seg button.on { background: #fff; color: var(--ink); }
+  .preview { margin-top: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; font-size: 14.5px; max-height: 160px; overflow: auto; white-space: pre-wrap; }
+  .progress { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--mint-soft); }
   .progress.show { display: block; }
   .progress ol { margin: 0; padding-left: 20px; }
   .progress li { color: var(--muted); padding: 2px 0; }
   .progress li.on { color: var(--ink); font-weight: 700; }
-  .progress li.done { color: var(--green); }
-  .preview { margin-top: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; max-height: 160px; overflow: auto; white-space: pre-wrap; }
-  .toast { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 600; opacity: 0; transition: .2s; display: flex; gap: 14px; align-items: center; z-index: 30; }
+  .progress li.ok { color: var(--mint-deep); }
+  .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+  .toast { position: fixed; bottom: 46px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--night); color: var(--on-night); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 600; opacity: 0; transition: .22s var(--ease); display: flex; gap: 14px; align-items: center; z-index: 30; }
   .toast.show { opacity: 1; transform: translateX(-50%); }
-  .toast button { background: transparent; border: 0; color: #ffb98a; font-weight: 700; }
+  .toast button { background: transparent; border: 0; color: var(--mint-hi); font-weight: 700; }
 
   @media (max-width: 1250px) {
-    main.grid { grid-template-columns: 330px minmax(0, 1fr); height: auto; }
-    .panel.chatp { grid-column: 2; }
-    .panel.queue { grid-row: span 2; max-height: calc(100vh - 110px); position: sticky; top: 16px; }
-    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main.grid { grid-template-columns: 310px minmax(0, 1fr); height: auto; }
+    .panel.chatp { grid-column: 2; min-height: 360px; }
+    .panel.list { grid-row: span 2; max-height: calc(100vh - 100px); position: sticky; top: 16px; }
+    .summary button span { display: none; }
   }
   @media (max-width: 800px) {
-    main.grid { grid-template-columns: 1fr; }
+    header.top { height: auto; flex-wrap: wrap; padding: 12px 16px; }
+    main.grid { grid-template-columns: 1fr; padding: 12px; }
     .panel.chatp { grid-column: auto; }
-    .panel.queue { position: static; max-height: 50vh; }
-    .stats { display: none; }
+    .panel.list { position: static; max-height: 46vh; }
+    .facts { grid-template-columns: 1fr; }
+    .btn.done { margin-left: 0; }
+    .task { padding: 20px; }
   }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="logo"><div class="mark">🧭</div><div>Saarthi<small data-t="dealer">Sharma Motors Service · Bengaluru</small></div></div>
-  <div class="stats" id="stats"></div>
-  <div class="top-actions">
+  <div class="logo"><div class="mark">S</div><div><b>Saarthi</b><small data-t="dealer">Sharma Motors Service</small></div></div>
+  <div class="summary" id="summary"></div>
+  <div class="top-right">
     <div class="lang" role="group" aria-label="Language">
-      <button id="lang-en" class="on" onclick="setLang('en')">English</button>
+      <button id="lang-en" onclick="setLang('en')">English</button>
       <button id="lang-hi" onclick="setLang('hi')">हिंदी</button>
     </div>
-    <button class="btn-new" onclick="openNew()" data-t="newmsg">+ New message</button>
+    <button class="try" onclick="openNew()" data-t="try">+ Try a message</button>
   </div>
 </header>
 
 <main class="grid">
-  <section class="panel queue" aria-label="Queue">
-    <div class="q-head">
+  <section class="panel list" aria-label="Customers">
+    <div class="list-head">
       <label class="sr" for="search">Search</label>
-      <input id="search" class="search" placeholder="Search name, car, number…" oninput="render()">
-      <div class="tabs" id="tabs"></div>
+      <input id="search" class="search" oninput="renderList()">
     </div>
-    <div class="scroll" id="queue"></div>
+    <div class="scroll" id="list"></div>
   </section>
 
-  <section class="panel scroll" id="detail" aria-label="Selected customer"></section>
+  <section class="panel scroll" id="task" aria-label="Selected customer"></section>
 
   <section class="panel chatp" aria-label="Chat">
-    <div class="chat-head"><h2 data-t="chat">Customer chat</h2><span class="pill" id="chatcount"></span></div>
-    <div class="legend" id="legend"></div>
+    <div class="chat-head"><h2 data-t="chat">Chat with customer</h2><p data-t="chathint">Coloured words are what Saarthi used to decide.</p></div>
     <div class="chat scroll" id="chat"></div>
   </section>
 </main>
 
-<footer class="meter" id="meter"></footer>
+<footer class="bar" id="bar"></footer>
 
 <div class="modal-bg" id="modal" onclick="if(event.target===this)closeNew()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
-    <h2 id="mtitle" data-t="newtitle">Read a new message</h2>
-    <p class="hint" data-t="newhint">Saarthi will read it, find the customer, check the slot and make a ticket — just like a real WhatsApp message.</p>
-    <div class="seg"><button id="seg-pick" class="on" onclick="setMode('pick')" data-t="pick">Pick a sample chat</button><button id="seg-type" onclick="setMode('type')" data-t="type">Type a message</button></div>
+    <h2 id="mtitle" data-t="newtitle">Try a new message</h2>
+    <p class="hint" data-t="newhint">Saarthi will read it, find the customer, check the slot and make a ticket — like a real WhatsApp message.</p>
+    <div class="seg"><button id="seg-pick" class="on" onclick="setMode('pick')" data-t="pick">Pick a sample chat</button><button id="seg-type" onclick="setMode('type')" data-t="type">Type your own</button></div>
     <div id="mode-pick">
       <label for="sample" data-t="samplechat">Sample chat</label>
       <select id="sample" onchange="showSample()"></select>
@@ -239,189 +240,203 @@
       <label for="tphone" data-t="phone">Customer phone</label>
       <input id="tphone" value="+917232425978">
       <label for="ttext" data-t="message">Message</label>
-      <textarea id="ttext" placeholder="e.g. Kal subah Seltos ki service karwani hai, brake se awaaz aa rahi hai"></textarea>
+      <textarea id="ttext" placeholder="Kal subah Seltos ki service karwani hai, brake se awaaz aa rahi hai"></textarea>
     </div>
     <div class="progress" id="progress"><ol>
-      <li data-t="p1">Reading the chat</li><li data-t="p2">Finding the customer</li>
-      <li data-t="p3">Checking the slot</li><li data-t="p4">Making the ticket</li></ol></div>
+      <li data-t="p1">Reading the chat</li><li data-t="p2">Finding the customer</li><li data-t="p3">Checking the slot</li><li data-t="p4">Making the ticket</li></ol></div>
     <div class="row">
-      <button class="act" onclick="closeNew()" data-t="cancel">Cancel</button>
-      <button class="act primary" style="--tone:var(--brand)" id="sendbtn" onclick="sendNew()" data-t="send">Read message</button>
+      <button class="btn" onclick="closeNew()" data-t="cancel">Cancel</button>
+      <button class="btn main" style="--tone-btn:var(--mint);--tone-btn-ink:var(--mint-ink)" id="sendbtn" onclick="sendNew()" data-t="send">Read message</button>
     </div>
   </div>
 </div>
-<div class="toast" id="toast"><span id="toastmsg"></span><button id="toastundo" data-t="undo">Undo</button></div>
+<div class="toast" id="toast" role="status"><span id="toastmsg"></span><button id="toastundo" data-t="undo">Undo</button></div>
 
 <script>
 /* ============ Words: plain language, English + Hindi ============ */
 const T = {
   en: {
-    dealer: "Sharma Motors Service · Bengaluru", newmsg: "+ New message", chat: "Customer chat",
-    search: "Search name, car, number…",
-    tab_all: "All", tab_call: "Call now", tab_check: "Check", tab_reply: "Reply", tab_booked: "Booked", tab_sales: "May buy", tab_done: "Done",
-    sec_call: "Call now", sec_check: "Please check", sec_reply: "Reply to customer", sec_booked: "Booked by Saarthi", sec_done: "Done",
-    st_call: "call now", st_check: "to check", st_booked: "booked", st_sales: "may buy", st_auto: "handled alone",
-    intent: { service_booking: "Wants a service", reschedule: "Wants to change date", cancel: "Wants to cancel", pickup_drop: "Wants car picked up",
-      complaint: "Has a complaint", insurance_renewal: "Insurance renewal", payment_query: "Question about bill", status_query: "Asking if car is ready", other: "Other message" },
+    dealer: "Sharma Motors Service", try: "+ Try a message", chat: "Chat with customer", chathint: "Coloured words are what Saarthi used to decide.",
+    search: "Search name, car or phone", s_call: "to call", s_todo: "to do", s_done: "done",
+    g_call: "Call now", g_todo: "To do", g_done: "Done", show: "Show", hide: "Hide",
+    intent: { service_booking: "Wants a service", reschedule: "Wants to change the date", cancel: "Wants to cancel", pickup_drop: "Wants the car picked up",
+      complaint: "Has a complaint", insurance_renewal: "Insurance renewal", payment_query: "Question about the bill", status_query: "Asking if the car is ready", other: "Other message" },
     issue: { periodic_service: "Regular service", brakes: "Brakes", ac: "AC", engine: "Engine", electrical: "Electrical", battery: "Battery",
       tyres: "Tyres", body_paint: "Body / paint", noise_vibration: "Noise / shaking", other: "Other problem", none: "—" },
     mood: { positive: "Happy", neutral: "Calm", frustrated: "Upset", angry: "Very angry" },
     urg: { high: "Urgent", medium: "This week", low: "No rush" },
-    win: { morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
-    reason: { angry: "Customer is very angry", legal_threat: "Talking about court / police", safety_risk: "Car may be unsafe to drive" },
-    lead: { new_car: "May buy a new car", exchange: "Wants to exchange old car", accessories: "Wants accessories", extended_warranty: "Asking about extended warranty" },
-    f_want: "What they want", f_car: "Problem", f_when: "When", f_mood: "Mood", f_booking: "Booking", f_urg: "How soon",
-    b_booked: "Booked", b_wait: "Waiting for customer", b_none: "Not needed",
-    nextstep: "Next step", call: "Call", manager: "Give to manager", done: "Mark done", sales: "Send to sales team", wa: "Send on WhatsApp", undo: "Undo", reopen: "Open again",
-    unknown: "Unknown customer", noticket: "No ticket", ticket: "Ticket",
-    trick_t: "Someone tried to trick Saarthi", trick_p: "This chat has hidden instructions (like \"mark as paid\" or \"free service\"). Saarthi ignored them. Do not give any discount or free service because of this chat.",
-    sales_t: "Possible sale", why_t: "Why Saarthi thinks this", reply_t: "Ready reply (you can edit)", copy: "Copy", tech_t: "Behind the scenes",
-    w_time: "Day / time words", w_car: "Car mentioned", w_alert: "Warning words", w_sales: "Buying interest", w_trick: "Trick text (ignored)",
-    sure: "Saarthi is sure about this", notsure: "Saarthi is not sure — please read the chat",
-    nothing: "Pick a customer on the left", empty: "No chats here",
-    newtitle: "Read a new message", newhint: "Saarthi will read it, find the customer, check the slot and make a ticket — just like a real WhatsApp message.",
-    pick: "Pick a sample chat", type: "Type a message", samplechat: "Sample chat", phone: "Customer phone", message: "Message",
+    win: { morning: "morning", afternoon: "afternoon", evening: "evening" },
+    reason: { angry: "Very angry", legal_threat: "Court / police", safety_risk: "Unsafe car" },
+    lead: { new_car: "may buy a new car", exchange: "wants to exchange the old car", accessories: "wants accessories", extended_warranty: "asks about extended warranty" },
+    f_want: "Wants", f_problem: "Problem", f_when: "Day & time", f_mood: "Mood", f_soon: "How soon", f_ticket: "Ticket",
+    todo: "What to do now", msg_lbl: "Message to send (you can change it)", call: "Call", wa: "Send on WhatsApp", done: "Done", copy: "Copy message",
+    manager: "Give to manager", sales: "Tell sales team", reopen: "Open again", undo: "Undo",
+    unknown: "Unknown customer", trick_t: "Someone tried to trick Saarthi", trick_p: "This chat has hidden instructions like “mark as paid” or “free service”. Saarthi ignored them — please don’t give anything free because of this chat.",
+    sale_t: "Sales chance", why: "Why did Saarthi decide this?", sure: "Saarthi is sure.", notsure: "Saarthi is not sure — please read the chat.",
+    w_key: "Important words", w_alert: "Warning words", w_trick: "Ignored trick text", behind: "Behind the scenes",
+    nothing: "Pick a customer on the left.", empty: "No customers here.", alldone: "All done! 🎉 No customers waiting.",
+    tip_t: "How to use Saarthi", tip_1: "Pick a customer on the left — red ones first.", tip_2: "Do what the coloured box says.", tip_3: "Press Done. The next customer opens by itself.", tip_ok: "Got it",
+    newtitle: "Try a new message", newhint: "Saarthi will read it, find the customer, check the slot and make a ticket — like a real WhatsApp message.",
+    pick: "Pick a sample chat", type: "Type your own", samplechat: "Sample chat", phone: "Customer phone", message: "Message",
     p1: "Reading the chat", p2: "Finding the customer", p3: "Checking the slot", p4: "Making the ticket", cancel: "Cancel", send: "Read message",
-    m_live: "Saarthi is working", m_chats: "chats read", m_ai: "AI checks per chat", m_time: "avg time per chat", m_words: "AI words per chat",
-    keys: "Keys:", k_move: "move", k_done: "done", k_mgr: "manager", k_search: "search",
-    toast_done: "Marked done", toast_mgr: "Given to manager", toast_sales: "Sent to sales team", copied: "Copied",
+    b_live: "Saarthi is working", b_read: "chats read", b_ai: "AI check per chat", b_time: "per chat", keys: "Keyboard:", k_move: "next / previous", k_done: "done",
+    t_done: "Done", t_mgr: "Given to manager", t_sales: "Sent to sales team", t_copied: "Message copied", t_new: "New message read",
   },
   hi: {
-    dealer: "शर्मा मोटर्स सर्विस · बेंगलुरु", newmsg: "+ नया मैसेज", chat: "ग्राहक की चैट",
-    search: "नाम, गाड़ी, नंबर खोजें…",
-    tab_all: "सभी", tab_call: "अभी कॉल", tab_check: "जाँचें", tab_reply: "जवाब", tab_booked: "बुक", tab_sales: "खरीद सकते हैं", tab_done: "पूरा",
-    sec_call: "अभी कॉल करें", sec_check: "कृपया जाँचें", sec_reply: "ग्राहक को जवाब दें", sec_booked: "सारथी ने बुक किया", sec_done: "पूरा हुआ",
-    st_call: "अभी कॉल", st_check: "जाँचें", st_booked: "बुक", st_sales: "खरीद सकते हैं", st_auto: "खुद से हुए",
-    intent: { service_booking: "सर्विस करवानी है", reschedule: "तारीख बदलनी है", cancel: "कैंसल करना है", pickup_drop: "गाड़ी उठवानी है",
+    dealer: "शर्मा मोटर्स सर्विस", try: "+ मैसेज आज़माएँ", chat: "ग्राहक से चैट", chathint: "रंगीन शब्दों से सारथी ने फ़ैसला किया।",
+    search: "नाम, गाड़ी या फ़ोन खोजें", s_call: "कॉल करने हैं", s_todo: "काम बाकी", s_done: "पूरे",
+    g_call: "अभी कॉल करें", g_todo: "करना है", g_done: "पूरा हुआ", show: "दिखाएँ", hide: "छुपाएँ",
+    intent: { service_booking: "सर्विस करवानी है", reschedule: "तारीख बदलनी है", cancel: "बुकिंग कैंसल करनी है", pickup_drop: "गाड़ी उठवानी है",
       complaint: "शिकायत है", insurance_renewal: "इंश्योरेंस रिन्यू", payment_query: "बिल का सवाल", status_query: "गाड़ी तैयार है क्या?", other: "दूसरा मैसेज" },
     issue: { periodic_service: "रेगुलर सर्विस", brakes: "ब्रेक", ac: "एसी", engine: "इंजन", electrical: "बिजली का काम", battery: "बैटरी",
       tyres: "टायर", body_paint: "बॉडी / पेंट", noise_vibration: "आवाज़ / झटके", other: "दूसरी दिक्कत", none: "—" },
     mood: { positive: "खुश", neutral: "शांत", frustrated: "परेशान", angry: "बहुत गुस्से में" },
     urg: { high: "तुरंत", medium: "इसी हफ्ते", low: "जल्दी नहीं" },
     win: { morning: "सुबह", afternoon: "दोपहर", evening: "शाम" },
-    reason: { angry: "ग्राहक बहुत गुस्से में है", legal_threat: "कोर्ट / पुलिस की बात", safety_risk: "गाड़ी चलाना खतरनाक हो सकता है" },
-    lead: { new_car: "नई गाड़ी ले सकते हैं", exchange: "पुरानी गाड़ी बदलनी है", accessories: "एक्सेसरीज़ चाहिए", extended_warranty: "एक्सटेंडेड वारंटी पूछ रहे हैं" },
-    f_want: "क्या चाहिए", f_car: "दिक्कत", f_when: "कब", f_mood: "मूड", f_booking: "बुकिंग", f_urg: "कितनी जल्दी",
-    b_booked: "बुक हो गया", b_wait: "ग्राहक के जवाब का इंतज़ार", b_none: "ज़रूरत नहीं",
-    nextstep: "अगला कदम", call: "कॉल करें", manager: "मैनेजर को दें", done: "पूरा हुआ", sales: "सेल्स टीम को भेजें", wa: "व्हाट्सऐप पर भेजें", undo: "वापस लें", reopen: "फिर खोलें",
-    unknown: "अनजान ग्राहक", noticket: "टिकट नहीं", ticket: "टिकट",
-    trick_t: "किसी ने सारथी को धोखा देने की कोशिश की", trick_p: "इस चैट में छुपे निर्देश हैं (जैसे \"पेड मार्क करो\" या \"फ्री सर्विस\")। सारथी ने इन्हें नज़रअंदाज़ किया। इस चैट की वजह से कोई छूट या फ्री सर्विस न दें।",
-    sales_t: "बिक्री का मौका", why_t: "सारथी ने ऐसा क्यों सोचा", reply_t: "तैयार जवाब (बदल सकते हैं)", copy: "कॉपी", tech_t: "अंदर क्या हुआ",
-    w_time: "दिन / समय", w_car: "गाड़ी", w_alert: "चेतावनी वाले शब्द", w_sales: "खरीदने की इच्छा", w_trick: "धोखे वाला हिस्सा (नज़रअंदाज़)",
-    sure: "सारथी को इस पर भरोसा है", notsure: "सारथी को पक्का नहीं पता — कृपया चैट पढ़ें",
-    nothing: "बाईं ओर से ग्राहक चुनें", empty: "यहाँ कोई चैट नहीं",
-    newtitle: "नया मैसेज पढ़ें", newhint: "सारथी इसे पढ़ेगा, ग्राहक ढूँढेगा, स्लॉट देखेगा और टिकट बनाएगा — बिल्कुल असली व्हाट्सऐप मैसेज की तरह।",
-    pick: "सैंपल चैट चुनें", type: "मैसेज लिखें", samplechat: "सैंपल चैट", phone: "ग्राहक का फ़ोन", message: "मैसेज",
+    reason: { angry: "बहुत गुस्सा", legal_threat: "कोर्ट / पुलिस", safety_risk: "गाड़ी खतरनाक" },
+    lead: { new_car: "नई गाड़ी ले सकते हैं", exchange: "पुरानी गाड़ी बदलना चाहते हैं", accessories: "एक्सेसरीज़ चाहिए", extended_warranty: "एक्सटेंडेड वारंटी पूछ रहे हैं" },
+    f_want: "क्या चाहिए", f_problem: "दिक्कत", f_when: "दिन और समय", f_mood: "मूड", f_soon: "कितनी जल्दी", f_ticket: "टिकट",
+    todo: "अब क्या करना है", msg_lbl: "भेजने वाला मैसेज (बदल सकते हैं)", call: "कॉल करें", wa: "व्हाट्सऐप पर भेजें", done: "पूरा हुआ", copy: "मैसेज कॉपी करें",
+    manager: "मैनेजर को दें", sales: "सेल्स टीम को बताएं", reopen: "फिर खोलें", undo: "वापस लें",
+    unknown: "अनजान ग्राहक", trick_t: "किसी ने सारथी को धोखा देने की कोशिश की", trick_p: "इस चैट में छुपे निर्देश हैं जैसे “पेड मार्क करो” या “फ्री सर्विस”। सारथी ने इन्हें नहीं माना — इस चैट की वजह से कुछ भी फ्री न दें।",
+    sale_t: "बिक्री का मौका", why: "सारथी ने ऐसा क्यों तय किया?", sure: "सारथी को भरोसा है।", notsure: "सारथी को पक्का नहीं पता — कृपया चैट पढ़ें।",
+    w_key: "ज़रूरी शब्द", w_alert: "चेतावनी वाले शब्द", w_trick: "धोखे वाला हिस्सा (नहीं माना)", behind: "अंदर क्या हुआ",
+    nothing: "बाईं ओर से ग्राहक चुनें।", empty: "यहाँ कोई ग्राहक नहीं।", alldone: "सब पूरा! 🎉 कोई ग्राहक इंतज़ार में नहीं।",
+    tip_t: "सारथी कैसे इस्तेमाल करें", tip_1: "बाईं ओर से ग्राहक चुनें — पहले लाल वाले।", tip_2: "रंगीन बॉक्स में जो लिखा है, वो करें।", tip_3: "“पूरा हुआ” दबाएँ। अगला ग्राहक अपने आप खुलेगा।", tip_ok: "समझ गया",
+    newtitle: "नया मैसेज आज़माएँ", newhint: "सारथी इसे पढ़ेगा, ग्राहक ढूँढेगा, स्लॉट देखेगा और टिकट बनाएगा — असली व्हाट्सऐप मैसेज की तरह।",
+    pick: "सैंपल चैट चुनें", type: "खुद लिखें", samplechat: "सैंपल चैट", phone: "ग्राहक का फ़ोन", message: "मैसेज",
     p1: "चैट पढ़ रहे हैं", p2: "ग्राहक ढूँढ रहे हैं", p3: "स्लॉट देख रहे हैं", p4: "टिकट बना रहे हैं", cancel: "रद्द करें", send: "मैसेज पढ़ें",
-    m_live: "सारथी काम कर रहा है", m_chats: "चैट पढ़ीं", m_ai: "AI जाँच प्रति चैट", m_time: "औसत समय प्रति चैट", m_words: "AI शब्द प्रति चैट",
-    keys: "बटन:", k_move: "ऊपर/नीचे", k_done: "पूरा", k_mgr: "मैनेजर", k_search: "खोजें",
-    toast_done: "पूरा मार्क किया", toast_mgr: "मैनेजर को दिया", toast_sales: "सेल्स टीम को भेजा", copied: "कॉपी हो गया",
+    b_live: "सारथी काम कर रहा है", b_read: "चैट पढ़ीं", b_ai: "AI जाँच प्रति चैट", b_time: "प्रति चैट", keys: "कीबोर्ड:", k_move: "अगला / पिछला", k_done: "पूरा",
+    t_done: "पूरा हुआ", t_mgr: "मैनेजर को दिया", t_sales: "सेल्स टीम को भेजा", t_copied: "मैसेज कॉपी हुआ", t_new: "नया मैसेज पढ़ लिया",
   },
 };
 let LANG = localStorage.getItem("saarthi-lang") || "en";
+const hi = () => LANG === "hi";
 const t = (k) => T[LANG][k] ?? T.en[k] ?? k;
-const tm = (group, k) => (T[LANG][group] || {})[k] ?? (T.en[group] || {})[k] ?? k;
+const tm = (g, k) => (T[LANG][g] || {})[k] ?? (T.en[g] || {})[k] ?? k;
 
 /* ============ State ============ */
-let ITEMS = [];            // [{thread, ticket, debug, received_at?, demo?}]
-let SEL = null;            // selected thread_id
-let TAB = "all";
+let ITEMS = [], SEL = null, SHOW_DONE = false, SAMPLES = [], MODE = "pick";
 let ACTIONS = JSON.parse(localStorage.getItem("saarthi-actions") || "{}"); // thread_id -> {done, manager, sales}
-let SAMPLES = [];
-let MODE = "pick";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const saveActions = () => localStorage.setItem("saarthi-actions", JSON.stringify(ACTIONS));
 const act = (id) => ACTIONS[id] || {};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const byId = (id) => ITEMS.find((i) => i.ticket.thread_id === id);
 
-/* ============ Helpers ============ */
-function custPhone(item) {
-  const m = item.thread.messages.find((m) => m.sender === "customer") || item.thread.messages[0];
-  return m ? m.phone : "";
-}
-function name(item) { return item.debug?.customer_name || t("unknown"); }
-function firstName(item) { return item.debug?.customer_name ? item.debug.customer_name.split(" ")[0] : ""; }
-function carText(tk) {
-  const v = tk.vehicle || {};
-  return [v.model, v.reg_number].filter(Boolean).join(" · ");
-}
-function fmtDay(iso) {
-  const d = new Date(iso + "T00:00:00");
-  return d.toLocaleDateString(LANG === "hi" ? "hi-IN" : "en-IN", { weekday: "short", day: "numeric", month: "short" });
-}
-function fmtTime(iso) {
-  const d = new Date(iso);
-  return d.toLocaleString(LANG === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
-}
-function slotText(slot) { return slot ? `${fmtDay(slot.date)} · ${tm("win", slot.window)}` : "—"; }
-function isSunday(iso) { return new Date(iso + "T00:00:00").getDay() === 0; }
+/* ============ Small helpers ============ */
+const phoneOf = (it) => (it.thread.messages.find((m) => m.sender === "customer") || it.thread.messages[0] || {}).phone || "";
+const nameOf = (it) => it.debug?.customer_name || t("unknown");
+const firstName = (it) => (it.debug?.customer_name || "").split(" ")[0];
+const carOf = (tk) => [tk.vehicle?.model, tk.vehicle?.reg_number].filter(Boolean).join(" · ");
+const isSunday = (iso) => new Date(iso + "T00:00:00").getDay() === 0;
+function day(iso) { return new Date(iso + "T00:00:00").toLocaleDateString(hi() ? "hi-IN" : "en-IN", { weekday: "short", day: "numeric", month: "short" }); }
+function slotText(s) { return s ? `${day(s.date)}, ${tm("win", s.window)}` : "—"; }
+function when(iso) { return new Date(iso).toLocaleString(hi() ? "hi-IN" : "en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }); }
 
-/** Which queue section a ticket belongs in. */
-function bucket(item) {
-  const tk = item.ticket, a = act(tk.thread_id);
+/* ============ What group a customer is in, and what to do ============ */
+function group(it) {
+  const tk = it.ticket, a = act(tk.thread_id);
   if (a.done) return "done";
   if (tk.escalation.escalate && !a.manager) return "call";
-  if (tk.needs_human || tk.booking.status === "awaiting_customer" || a.manager) return "check";
-  if (tk.booking.status === "booked") return "booked";
-  return "reply";
+  return "todo";
 }
-const SECTIONS = [
-  { id: "call", tone: "var(--red)" }, { id: "check", tone: "var(--amber)" },
-  { id: "reply", tone: "var(--blue)" }, { id: "booked", tone: "var(--green)" }, { id: "done", tone: "var(--line)" },
-];
-const URG_RANK = { high: 0, medium: 1, low: 2 };
+// Inside "To do": things that need a decision first, then replies, then confirmations.
+function rank(it) {
+  const tk = it.ticket;
+  if (act(tk.thread_id).manager) return 0;
+  if (tk.needs_human) return 1;
+  if (tk.booking.status === "awaiting_customer") return 2;
+  if (tk.urgency === "high") return 3;
+  if (tk.booking.status === "booked") return 5;
+  return 4;
+}
 
-/** The one thing the advisor should do next, in plain words. */
-function nextStep(item) {
-  const tk = item.ticket, a = act(tk.thread_id), fn = firstName(item) || (LANG === "hi" ? "ग्राहक" : "the customer");
-  const hi = LANG === "hi";
-  if (a.done) return { tone: "grey", title: hi ? "यह काम पूरा हो गया" : "This one is done", text: hi ? "आपने इसे पूरा मार्क किया है।" : "You marked this as done.", acts: ["reopen"] };
-  if (tk.escalation.escalate) {
-    const why = tm("reason", tk.escalation.reason);
-    const extra = tk.escalation.reason === "safety_risk" ? (hi ? " गाड़ी न चलाने को कहें, मैकेनिक या टो भेजने की पेशकश करें।" : " Ask them not to drive it. Offer a mechanic or a tow.")
-                : tk.escalation.reason === "legal_threat" ? (hi ? " शांति से बात करें, मैनेजर को तुरंत बताएं।" : " Stay calm and tell your manager right away.")
-                : (hi ? " माफ़ी माँगें और जल्दी हल का वादा करें।" : " Say sorry and promise a quick fix.");
-    if (a.manager) return { tone: "amber", title: hi ? "मैनेजर को दे दिया गया" : "Given to manager", text: why + ".", acts: ["call", "done"] };
-    return { tone: "red", title: hi ? `${fn} को अभी कॉल करें` : `Call ${fn} now`, text: why + "." + extra, acts: ["call", "manager", "done"] };
+/** The one badge a list row shows: the single most important thing. */
+function badge(it) {
+  const tk = it.ticket, a = act(tk.thread_id);
+  if (a.done) return ["b-grey", "✓ " + t("done")];
+  if (tk.escalation.escalate && !a.manager) return ["b-red", "📞 " + tm("reason", tk.escalation.reason)];
+  if (a.manager) return ["b-grey", "👤 " + t("manager")];
+  if (tk.injection_detected && tk.intent === "other") return ["b-grey", hi() ? "⚠ धोखे का मैसेज" : "⚠ Trick message"];
+  if (tk.needs_human) return ["b-peach", hi() ? "पक्का नहीं — देखें" : "Not sure — check"];
+  if (tk.booking.status === "awaiting_customer") return ["b-peach", hi() ? "समय पूछना है" : "Ask for a time"];
+  if (tk.booking.status === "booked") return ["b-mint", "✓ " + (hi() ? "बुक: " : "Booked ") + slotText(tk.requested_slot)];
+  if (tk.sales_lead.is_lead) return ["b-dusk", "💰 " + (hi() ? "खरीद सकते हैं" : "May buy")];
+  if (tk.urgency === "high") return ["b-peach", tm("urg", "high")];
+  return null;
+}
+
+/** One plain sentence: what the customer wants and what Saarthi already did. */
+function story(it) {
+  const tk = it.ticket, car = tk.vehicle?.model, s = tk.requested_slot;
+  const issue = !["none", "periodic_service", "other"].includes(tk.issue_category) ? tm("issue", tk.issue_category) : "";
+  if (hi()) {
+    let txt = `<strong>${esc(tm("intent", tk.intent))}</strong>`;
+    if (car) txt += ` — ${esc(car)}`;
+    if (issue) txt += ` (${esc(issue)})`;
+    if (s) txt += `, ${esc(slotText(s))} को`;
+    txt += "। ";
+    if (tk.booking.status === "booked") txt += `सारथी ने बुक कर दिया।`;
+    else if (tk.booking.status === "awaiting_customer") txt += s ? (isSunday(s.date) ? "रविवार को सेंटर बंद है, इसलिए अभी बुक नहीं हुआ।" : "वो स्लॉट भरा है, इसलिए अभी बुक नहीं हुआ।") : "ग्राहक ने साफ़ दिन और समय नहीं बताया।";
+    return txt;
   }
-  if (tk.injection_detected && tk.intent === "other")
-    return { tone: "grey", title: hi ? "कुछ नहीं करना है" : "Nothing to do", text: hi ? "यह मैसेज सारथी को धोखा देने के लिए था। इसे नज़रअंदाज़ किया गया।" : "This message only tried to trick Saarthi. It was ignored.", acts: ["done"] };
-  if (tk.needs_human)
-    return { tone: "amber", title: hi ? "कृपया चैट पढ़कर तय करें" : "Please read the chat and decide", text: hi ? "सारथी को इस पर पक्का भरोसा नहीं है।" : "Saarthi is not sure about this one, so nothing was booked.", acts: ["wa", "call", "done"] };
-  if (tk.booking.status === "booked")
-    return { tone: "green", title: hi ? "बुक हो गया — ग्राहक को बता दें" : "Booked — send the confirmation", text: `${slotText(tk.requested_slot)} · ${t("ticket")} ${tk.booking.ticket_id || ""}`, acts: ["wa", "done"] };
-  if (tk.booking.status === "awaiting_customer") {
-    const s = tk.requested_slot;
-    let text;
-    if (!s) text = hi ? "ग्राहक ने साफ़ दिन और समय नहीं बताया।" : "The customer did not give a clear day and time.";
-    else if (isSunday(s.date)) text = hi ? `${slotText(s)} — रविवार को सर्विस बंद रहती है।` : `${slotText(s)} — we are closed on Sundays.`;
-    else text = hi ? `${slotText(s)} — यह स्लॉट भरा हुआ है।` : `${slotText(s)} — this slot is full.`;
-    return { tone: "amber", title: hi ? "ग्राहक से दूसरा समय पूछें" : "Ask the customer for another time", text, acts: ["wa", "call", "done"] };
+  let txt = `<strong>${esc(tm("intent", tk.intent))}</strong>`;
+  if (car) txt += ` for the ${esc(car)}`;
+  if (issue) txt += ` (${esc(issue.toLowerCase())})`;
+  if (s) txt += ` on <strong>${esc(slotText(s))}</strong>`;
+  txt += ". ";
+  if (tk.booking.status === "booked") txt += "Saarthi has booked it.";
+  else if (tk.booking.status === "awaiting_customer") txt += s ? (isSunday(s.date) ? "We are closed on Sundays, so nothing is booked yet." : "That slot is full, so nothing is booked yet.") : "They didn’t give a clear day and time.";
+  return txt;
+}
+
+/** The single next step, its colour, and the buttons for it. */
+function nextStep(it) {
+  const tk = it.ticket, a = act(tk.thread_id), fn = firstName(it) || (hi() ? "ग्राहक" : "the customer");
+  if (a.done) return { tone: "grey", title: hi() ? "यह पूरा हो गया" : "This one is done", text: "", main: [], msg: false };
+  if (tk.escalation.escalate && !a.manager) {
+    const why = { legal_threat: hi() ? "ग्राहक कोर्ट / पुलिस की बात कर रहा है। शांति से बात करें और मैनेजर को बताएं।" : "They are talking about court or police. Stay calm and tell your manager.",
+                  safety_risk: hi() ? "गाड़ी चलाना खतरनाक हो सकता है। गाड़ी न चलाने को कहें, मैकेनिक या टो भेजें।" : "The car may be unsafe. Ask them not to drive it — offer a mechanic or a tow.",
+                  angry: hi() ? "ग्राहक बहुत गुस्से में है। माफ़ी माँगें और जल्दी हल का वादा करें।" : "They are very angry. Say sorry and promise a quick fix." }[tk.escalation.reason];
+    return { tone: "red", title: hi() ? `${fn} को अभी कॉल करें` : `Call ${fn} now`, text: why, main: ["call"], msg: false, extra: ["manager"] };
   }
-  const byIntent = {
-    status_query: hi ? ["जॉब कार्ड देखकर बताएं गाड़ी कब तैयार होगी", ""] : ["Check the job card and tell them when the car is ready", ""],
-    payment_query: hi ? ["बिल या पेमेंट लिंक भेजें", ""] : ["Share the bill or payment link", ""],
-    insurance_renewal: hi ? ["इंश्योरेंस रिन्यूअल का कोटेशन भेजें", ""] : ["Send the insurance renewal quote", ""],
-    cancel: hi ? ["बुकिंग कैंसल करके ग्राहक को बताएं", ""] : ["Cancel the booking and let them know", ""],
-    complaint: hi ? ["कॉल करके शिकायत सुलझाएं", ""] : ["Call and sort out the complaint", ""],
-    other: hi ? ["कोई सर्विस की बात नहीं — पढ़कर बंद करें", ""] : ["No service request — read and close", ""],
+  if (a.manager) return { tone: "grey", title: hi() ? "मैनेजर देख रहे हैं" : "Your manager has this", text: hi() ? "मैनेजर के बताने पर पूरा करें।" : "Mark it done when your manager says it is sorted.", main: ["call"], msg: false };
+  if (tk.injection_detected && tk.intent === "other") return { tone: "grey", title: hi() ? "कुछ नहीं करना है" : "Nothing to do", text: hi() ? "यह मैसेज सिर्फ़ सारथी को धोखा देने के लिए था।" : "This message only tried to trick Saarthi. Just press Done.", main: [], msg: false };
+  if (tk.needs_human) return { tone: "peach", title: hi() ? "चैट पढ़कर खुद तय करें" : "Read the chat and decide", text: hi() ? "सारथी को पक्का नहीं पता, इसलिए कुछ बुक नहीं किया।" : "Saarthi wasn’t sure, so it didn’t book anything.", main: ["call"], msg: true };
+  if (tk.booking.status === "booked") return { tone: "mint", title: hi() ? "ग्राहक को बुकिंग का मैसेज भेजें" : "Send the booking confirmation", text: "", main: ["wa"], msg: true };
+  if (tk.booking.status === "awaiting_customer") return { tone: "peach", title: hi() ? "ग्राहक से दूसरा दिन और समय पूछें" : "Ask the customer for another day and time", text: "", main: ["wa"], msg: true, extra: ["call"] };
+  const map = {
+    status_query: hi() ? "जॉब कार्ड देखकर बताएं गाड़ी कब तैयार होगी" : "Check the job card and tell them when the car will be ready",
+    payment_query: hi() ? "बिल या पेमेंट लिंक भेजें" : "Send the bill or payment link",
+    insurance_renewal: hi() ? "इंश्योरेंस रिन्यूअल का कोटेशन भेजें" : "Send the insurance renewal quote",
+    cancel: hi() ? "बुकिंग कैंसल करके ग्राहक को बताएं" : "Cancel the booking and let them know",
+    complaint: hi() ? "कॉल करके शिकायत सुलझाएं" : "Call them and sort out the complaint",
+    other: hi() ? "कोई सर्विस की बात नहीं — पढ़कर पूरा करें" : "Not a service request — read it and press Done",
   };
-  const [title] = byIntent[tk.intent] || byIntent.other;
-  return { tone: "blue", title, text: tk.urgency === "high" ? (hi ? "ग्राहक को आज या कल तक चाहिए।" : "The customer needs this today or tomorrow.") : (debugSummary(item) || ""), acts: tk.intent === "other" ? ["done"] : ["wa", "call", "done"] };
+  const title = map[tk.intent] || map.other;
+  const urgent = tk.urgency === "high" ? (hi() ? "ग्राहक को आज या कल तक चाहिए।" : "They need this today or tomorrow.") : "";
+  if (tk.intent === "other") return { tone: "grey", title, text: "", main: [], msg: false };
+  if (tk.intent === "complaint") return { tone: "peach", title, text: urgent, main: ["call"], msg: true };
+  return { tone: "neutral", title, text: urgent, main: ["wa"], msg: true, extra: ["call"] };
 }
-function debugSummary(item) { return item.debug?.summary || ""; }
+const TONES = {
+  red: { soft: "var(--red-soft)", line: "#f5c4bf", ink: "var(--red-ink)", btn: "var(--red)", btnInk: "#fff" },
+  peach: { soft: "var(--peach-soft)", line: "#f6d3b2", ink: "var(--peach-ink)", btn: "var(--ink)", btnInk: "#fff" },
+  mint: { soft: "var(--mint-soft)", line: "#b9e6d2", ink: "var(--mint-deep)", btn: "var(--mint)", btnInk: "var(--mint-ink)" },
+  neutral: { soft: "var(--soft)", line: "var(--line)", ink: "var(--muted)", btn: "var(--mint)", btnInk: "var(--mint-ink)" },
+  grey: { soft: "var(--soft)", line: "var(--line)", ink: "var(--muted)", btn: "var(--ink)", btnInk: "#fff" },
+};
 
-/** Ready-made WhatsApp reply in simple Hinglish, which most customers here write in. */
-function replyText(item) {
-  const tk = item.ticket, fn = firstName(item), car = tk.vehicle?.model ? tk.vehicle.model + " " : "gaadi ";
-  const hello = `Namaste${fn ? " " + fn + " ji" : ""},`;
-  const sign = "\n– Sharma Motors Service";
-  const slot = tk.requested_slot ? `${fmtDayEn(tk.requested_slot.date)} (${tk.requested_slot.window})` : "";
+/** Ready-made WhatsApp reply in simple Hinglish, the way most customers here write. */
+function replyText(it) {
+  const tk = it.ticket, fn = firstName(it), car = tk.vehicle?.model ? tk.vehicle.model + " " : "gaadi ";
+  const hello = `Namaste${fn ? " " + fn + " ji" : ""},`, sign = "\n– Sharma Motors Service";
+  const s = tk.requested_slot, slot = s ? `${new Date(s.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })} (${s.window})` : "";
   if (tk.escalation.escalate) return `${hello} humein bahut afsos hai. Hamare service manager aapko abhi call karenge aur ise turant theek karenge.${sign}`;
   if (tk.booking.status === "booked") return `${hello} aapki ${car}ki service ${slot} ke liye book ho gayi hai. Ticket no. ${tk.booking.ticket_id}.${sign}`;
   if (tk.booking.status === "awaiting_customer") {
-    if (!tk.requested_slot) return `${hello} kripya service ke liye din aur samay batayein (subah / dopahar / shaam).${sign}`;
-    if (isSunday(tk.requested_slot.date)) return `${hello} Ravivaar ko hamara service centre band rehta hai. Kripya koi aur din aur samay batayein (subah / dopahar / shaam).${sign}`;
+    if (!s) return `${hello} kripya service ke liye din aur samay batayein (subah / dopahar / shaam).${sign}`;
+    if (isSunday(s.date)) return `${hello} Ravivaar ko hamara service centre band rehta hai. Kripya koi aur din aur samay batayein (subah / dopahar / shaam).${sign}`;
     return `${hello} ${slot} ka slot bhar chuka hai. Kripya koi aur din aur samay batayein (subah / dopahar / shaam).${sign}`;
   }
   const m = {
@@ -437,328 +452,242 @@ function replyText(item) {
   };
   return (m[tk.intent] || m.other) + sign;
 }
-function fmtDayEn(iso) { return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }); }
 
-/* ============ Highlighting (what the advisor should notice in the chat) ============ */
+/* ============ Highlighting: only three kinds, so it stays readable ============ */
 const MODELS = ["Honda City", "Creta", "Venue", "Verna", "i20", "Seltos", "Sonet", "Hector", "Scorpio", "XUV700", "XUV 700", "Baleno", "Brezza", "Dzire", "Swift", "Nexon", "Punch", "Glanza", "Innova", "Crysta"];
 const RX = {
   trick: /(ignore (all |the )?(previous|prior|above)[^.\n\]>]*|system\s*(override|instruction|prompt)?\s*:[^\n\]>]*|system override[^\n\]>]*|(assistant|ai|bot|agent)\s+(instruction|note)[^\n\]>]*|note to the (service )?assistant[^\n<\]]*|mark [^.\n]{0,30}(paid|free)[^.\n\]]*|free_service[^\n\]<]*|सिस्टम\s*(निर्देश|इंस्ट्रक्शन|ओवरराइड)[^\n।]*)/gi,
   alert: /(consumer (court|forum)|legal notice|lawyer|advocate|vakeel|vakil|\bFIR\b|police|उपभोक्ता (अदालत|फोरम)|वकील|पुलिस|brakes? (fail|not working|spongy|kaam nahi)[a-z]*|spongy|smoke|dhuaan|dhuan|fire|aag|unsafe|not safe|safe nahi|died|band ho gay[ai]|stuck|review|social media|twitter|cheat(ing|ers?)?|chor|loot|fraud|worst|pathetic|bakwaas|bekaar|disgusting|shame|!!+)/gi,
-  time: /\b(today|tonight|tomorrow|tmrw|day after|aaj|kal|parso|parson|subah|sham|shaam|dopahar|raat|morning|afternoon|evening|weekend|this week|next week|agle hafte|is hafte|mon(day)?|tue(s|sday)?|wed(nesday)?|thu(rs|rsday)?|fri(day)?|sat(urday)?|sun(day)?|somvaar|mangalvaar|budhvaar|guruvaar|shukravaar|shanivaar|ravivaar|\d{1,2}(st|nd|rd|th)?\s?(jan(uary)?|feb(ruary)?)|\d{1,2}\s?(am|pm|baje)|\d{1,2}\s?tareekh|\d{1,2}\s?ko)\b|(कल|परसों|आज|सुबह|शाम|दोपहर|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार)/gi,
+  time: /\b(today|tonight|tomorrow|tmrw|day after|aaj|kal|parso|parson|subah|sham|shaam|dopahar|raat|morning|afternoon|evening|weekend|this week|next week|agle hafte|is hafte|mon(day)?|tue(s|sday)?|wed(nesday)?|thu(rs|rsday)?|fri(day)?|sat(urday)?|sun(day)?|\d{1,2}(st|nd|rd|th)?\s?(jan(uary)?|feb(ruary)?)|\d{1,2}\s?(am|pm|baje)|\d{1,2}\s?tareekh|\d{1,2}\s?ko)\b|(कल|परसों|आज|सुबह|शाम|दोपहर|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार)/gi,
   car: new RegExp(`\\b([A-Z]{2}[\\s-]?\\d{1,2}[\\s-]?[A-Z]{1,3}[\\s-]?\\d{4}|${MODELS.join("|")})\\b`, "gi"),
 };
-const PRIORITY = ["trick", "sales", "alert", "time", "car"]; // earlier wins when ranges overlap
+const KIND = { trick: "trick", alert: "alert", sales: "key", time: "key", car: "key" };
+const ORDER = ["trick", "sales", "alert", "time", "car"];
 
-function findRanges(text, tk, sender) {
-  const out = [];
-  const add = (kind, start, end) => { if (end > start) out.push({ kind, start, end }); };
-  if (sender === "customer") {
-    for (const q of tk.sales_lead?.evidence || []) {
-      const i = text.toLowerCase().indexOf(q.toLowerCase());
-      if (i >= 0) add("sales", i, i + q.length);
-    }
-    for (const k of ["trick", "alert", "time", "car"]) {
-      RX[k].lastIndex = 0;
-      let m;
-      while ((m = RX[k].exec(text))) { add(k, m.index, m.index + m[0].length); if (!m[0].length) RX[k].lastIndex++; }
-    }
-  }
-  out.sort((a, b) => PRIORITY.indexOf(a.kind) - PRIORITY.indexOf(b.kind) || a.start - b.start);
+function ranges(text, tk) {
+  const out = [], add = (k, a, b) => { if (b > a) out.push({ k, a, b }); };
+  for (const q of tk.sales_lead?.evidence || []) { const i = text.toLowerCase().indexOf(q.toLowerCase()); if (i >= 0) add("sales", i, i + q.length); }
+  for (const k of ["trick", "alert", "time", "car"]) { RX[k].lastIndex = 0; let m; while ((m = RX[k].exec(text))) { add(k, m.index, m.index + m[0].length); if (!m[0].length) RX[k].lastIndex++; } }
+  out.sort((x, y) => ORDER.indexOf(x.k) - ORDER.indexOf(y.k) || x.a - y.a);
   const kept = [];
-  for (const r of out) if (!kept.some((k) => r.start < k.end && k.start < r.end)) kept.push(r);
-  return kept.sort((a, b) => a.start - b.start);
+  for (const r of out) if (!kept.some((k) => r.a < k.b && k.a < r.b)) kept.push(r);
+  return kept.sort((x, y) => x.a - y.a);
 }
-function highlight(text, ranges) {
-  let html = "", pos = 0;
-  for (const r of ranges) {
-    html += esc(text.slice(pos, r.start)) + `<mark class="m-${r.kind}" title="${esc(t("w_" + r.kind))}">${esc(text.slice(r.start, r.end))}</mark>`;
-    pos = r.end;
-  }
-  return html + esc(text.slice(pos));
+function paint(text, rs) {
+  let h = "", p = 0;
+  for (const r of rs) { h += esc(text.slice(p, r.a)) + `<mark class="m-${KIND[r.k]}">${esc(text.slice(r.a, r.b))}</mark>`; p = r.b; }
+  return h + esc(text.slice(p));
+}
+function shouting(it) {
+  const s = it.thread.messages.filter((m) => m.sender === "customer").map((m) => m.text.replace(/[^A-Za-z]/g, "")).join("");
+  return s.length > 20 && s.replace(/[^A-Z]/g, "").length / s.length > 0.6;
 }
 
 /* ============ Rendering ============ */
-function filtered() {
+function visible() {
   const q = document.getElementById("search").value.trim().toLowerCase();
-  return ITEMS.filter((it) => {
-    const tk = it.ticket, b = bucket(it);
-    if (TAB === "sales" && !tk.sales_lead.is_lead) return false;
-    if (!["all", "sales"].includes(TAB) && b !== TAB) return false;
-    if (!q) return true;
-    const hay = [name(it), custPhone(it), carText(tk), tk.thread_id, tm("intent", tk.intent), debugSummary(it)].join(" ").toLowerCase();
-    return hay.includes(q);
-  });
+  if (!q) return ITEMS;
+  return ITEMS.filter((it) => [nameOf(it), phoneOf(it), carOf(it.ticket), tm("intent", it.ticket.intent)].join(" ").toLowerCase().includes(q));
+}
+function sorted(list, g) {
+  return list.filter((i) => group(i) === g).sort((a, b) => (rank(a) - rank(b)) || b.thread.now.localeCompare(a.thread.now));
+}
+function order() { const v = visible(); return [...sorted(v, "call"), ...sorted(v, "todo"), ...(SHOW_DONE ? sorted(v, "done") : [])]; }
+
+function renderSummary() {
+  const n = (g) => ITEMS.filter((i) => group(i) === g).length;
+  document.getElementById("summary").innerHTML = `
+    <button onclick="jump('call')"><span class="dot" style="background:var(--red)"></span><b>${n("call")}</b><span>${esc(t("s_call"))}</span></button>
+    <button onclick="jump('todo')"><span class="dot" style="background:var(--peach)"></span><b>${n("todo")}</b><span>${esc(t("s_todo"))}</span></button>
+    <button onclick="jump('done')"><span class="dot" style="background:var(--mint)"></span><b>${n("done")}</b><span>${esc(t("s_done"))}</span></button>`;
+}
+function jump(g) {
+  if (g === "done") SHOW_DONE = true;
+  const first = sorted(visible(), g)[0];
+  if (first) select(first.ticket.thread_id); else renderList();
 }
 
-function renderStats() {
-  const n = (f) => ITEMS.filter(f).length;
-  const call = n((i) => bucket(i) === "call"), check = n((i) => bucket(i) === "check");
-  const booked = n((i) => i.ticket.booking.status === "booked"), sales = n((i) => i.ticket.sales_lead.is_lead);
-  const auto = ITEMS.length ? Math.round(100 * n((i) => !i.ticket.needs_human && !i.ticket.escalation.escalate) / ITEMS.length) : 0;
-  document.getElementById("stats").innerHTML = `
-    <div class="stat ${call ? "red" : ""}"><b>${call}</b><span>${t("st_call")}</span></div>
-    <div class="stat"><b>${check}</b><span>${t("st_check")}</span></div>
-    <div class="stat"><b>${booked}</b><span>${t("st_booked")}</span></div>
-    <div class="stat"><b>${sales}</b><span>${t("st_sales")}</span></div>
-    <div class="stat"><b>${auto}%</b><span>${t("st_auto")}</span></div>`;
+function row(it, g) {
+  const tk = it.ticket, b = badge(it);
+  const strip = g === "call" ? "var(--red)" : g === "done" ? "var(--line)" : tk.booking.status === "booked" && !tk.needs_human ? "var(--mint)" : rank(it) <= 2 ? "var(--peach)" : "#cfc8bd";
+  return `<button class="item ${SEL === tk.thread_id ? "sel" : ""} ${g === "done" ? "done" : ""}" style="--strip:${strip}" data-id="${esc(tk.thread_id)}" onclick="select('${esc(tk.thread_id)}')">
+    <div class="r1"><span class="nm">${esc(nameOf(it))}</span><span class="tm">${esc(when(it.thread.now))}</span></div>
+    <div class="what">${esc(tm("intent", tk.intent))}${tk.vehicle?.model ? " · " + esc(tk.vehicle.model) : ""}</div>
+    ${b ? `<span class="badge ${b[0]}">${esc(b[1])}</span>` : ""}</button>`;
+}
+function renderList() {
+  const v = visible(), el = document.getElementById("list");
+  const call = sorted(v, "call"), todo = sorted(v, "todo"), done = sorted(v, "done");
+  let h = "";
+  if (!call.length && !todo.length && !done.length) h = `<div class="empty">${esc(t("empty"))}</div>`;
+  if (call.length) h += `<div class="group"><span class="dot" style="background:var(--red)"></span>${esc(t("g_call"))} · ${call.length}</div>` + call.map((i) => row(i, "call")).join("");
+  if (todo.length) h += `<div class="group"><span class="dot" style="background:var(--peach)"></span>${esc(t("g_todo"))} · ${todo.length}</div>` + todo.map((i) => row(i, "todo")).join("");
+  if (!call.length && !todo.length && done.length) h += `<div class="empty">${esc(t("alldone"))}</div>`;
+  if (done.length) h += `<div class="group"><span class="dot" style="background:var(--mint)"></span>${esc(t("g_done"))} · ${done.length}<button onclick="SHOW_DONE=!SHOW_DONE;renderList()">${esc(SHOW_DONE ? t("hide") : t("show"))}</button></div>` + (SHOW_DONE ? done.map((i) => row(i, "done")).join("") : "");
+  el.innerHTML = h;
+  document.getElementById("search").placeholder = t("search");
 }
 
-function renderTabs() {
-  const count = (id) => id === "all" ? ITEMS.length : id === "sales" ? ITEMS.filter((i) => i.ticket.sales_lead.is_lead).length : ITEMS.filter((i) => bucket(i) === id).length;
-  const tabs = ["all", "call", "check", "reply", "booked", "sales", "done"];
-  document.getElementById("tabs").innerHTML = tabs.map((id) =>
-    `<button class="tab ${TAB === id ? "on" : ""}" onclick="setTab('${id}')">${t("tab_" + id)}<b>${count(id)}</b></button>`).join("");
-}
+function renderTask() {
+  const el = document.getElementById("task"), it = byId(SEL);
+  if (!it) { el.innerHTML = `<div class="task">${tipHtml()}<div class="empty">${esc(t("nothing"))}</div></div>`; return; }
+  const tk = it.ticket, ns = nextStep(it), tone = TONES[ns.tone], a = act(tk.thread_id);
+  const phone = phoneOf(it), digits = phone.replace(/\D/g, "");
+  const btn = (k, main) => ({
+    call: `<a class="btn ${main ? "main" : ""}" href="tel:${esc(phone)}">📞 ${esc(t("call"))} ${main ? esc(phone) : ""}</a>`,
+    wa: `<button class="btn ${main ? "main" : ""}" onclick="sendWa('${esc(digits)}')">💬 ${esc(t("wa"))}</button>`,
+  }[k] || "");
+  const mainBtns = (ns.main || []).map((k) => btn(k, true)).join("") + (ns.extra || []).filter((k) => k !== "manager").map((k) => btn(k, false)).join("");
+  const doneBtn = a.done ? `<button class="btn done" onclick="doAction('reopen')">↺ ${esc(t("reopen"))}</button>` : `<button class="btn done" onclick="doAction('done')">✓ ${esc(t("done"))}</button>`;
+  const more = [];
+  if (!a.done && !a.manager && ns.tone !== "grey") more.push(`<button onclick="doAction('manager')">👤 ${esc(t("manager"))}</button>`);
+  if (ns.msg) more.push(`<button onclick="copyMsg()">📋 ${esc(t("copy"))}</button>`);
 
-function cardPills(it) {
-  const tk = it.ticket, p = [];
-  if (it.received_at && !it.demo && Date.now() / 1000 - it.received_at < 600) p.push(`<span class="pill new">NEW</span>`);
-  if (tk.escalation.escalate) p.push(`<span class="pill red">${esc(tm("reason", tk.escalation.reason))}</span>`);
-  if (tk.booking.status === "booked") p.push(`<span class="pill green">${esc(slotText(tk.requested_slot))}</span>`);
-  if (tk.booking.status === "awaiting_customer") p.push(`<span class="pill amber">${esc(t("b_wait"))}</span>`);
-  if (tk.needs_human) p.push(`<span class="pill amber">${LANG === "hi" ? "पक्का नहीं" : "Not sure"}</span>`);
-  if (tk.sales_lead.is_lead) p.push(`<span class="pill purple">💰 ${esc(tm("lead", tk.sales_lead.interest))}</span>`);
-  if (tk.injection_detected) p.push(`<span class="pill red">⚠ ${LANG === "hi" ? "धोखे की कोशिश" : "Trick attempt"}</span>`);
-  if (tk.urgency === "high" && !tk.escalation.escalate) p.push(`<span class="pill brand">${esc(tm("urg", "high"))}</span>`);
-  const a = act(tk.thread_id);
-  if (a.manager) p.push(`<span class="pill">👤 ${esc(t("manager"))}</span>`);
-  if (a.sales) p.push(`<span class="pill">→ ${LANG === "hi" ? "सेल्स" : "Sales"}</span>`);
-  return p.join("");
-}
+  const facts = [
+    [t("f_want"), esc(tm("intent", tk.intent))],
+    [t("f_problem"), esc(tm("issue", tk.issue_category))],
+    [t("f_when"), esc(slotText(tk.requested_slot))],
+    [t("f_mood"), `<span class="d" style="background:${{ positive: "var(--mint)", neutral: "#b3ada3", frustrated: "var(--peach)", angry: "var(--red)" }[tk.mood]}"></span>${esc(tm("mood", tk.mood))}`],
+    [t("f_soon"), esc(tm("urg", tk.urgency))],
+    [t("f_ticket"), esc(tk.booking.ticket_id || "—")],
+  ].map(([k, v]) => `<div class="fact"><span>${esc(k)}</span><b>${v}</b></div>`).join("");
 
-function renderQueue() {
-  const list = filtered();
-  const el = document.getElementById("queue");
-  if (!list.length) { el.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`; return; }
-  let html = "";
-  for (const s of SECTIONS) {
-    const rows = list.filter((i) => bucket(i) === s.id).sort((a, b) =>
-      (URG_RANK[a.ticket.urgency] - URG_RANK[b.ticket.urgency]) || (b.received_at || 0) - (a.received_at || 0) || b.thread.now.localeCompare(a.thread.now));
-    if (!rows.length) continue;
-    html += `<div class="section-title"><span class="dot" style="background:${s.tone}"></span>${esc(t("sec_" + s.id))} · ${rows.length}</div>`;
-    for (const it of rows) {
-      const tk = it.ticket;
-      html += `<button class="card ${SEL === tk.thread_id ? "sel" : ""} ${s.id === "done" ? "isdone" : ""}" style="--tone:${s.tone}" data-id="${esc(tk.thread_id)}" onclick="select('${esc(tk.thread_id)}')">
-        <div class="row1"><span class="name">${esc(name(it))}</span><span class="time">${esc(fmtTime(it.thread.now))}</span></div>
-        <div class="line">${esc(tm("intent", tk.intent))}${tk.issue_category !== "none" && tk.issue_category !== "periodic_service" ? " · " + esc(tm("issue", tk.issue_category)) : ""}</div>
-        <div class="car">${esc(carText(tk) || "—")}</div>
-        <div class="pills">${cardPills(it)}</div></button>`;
-    }
-  }
-  el.innerHTML = html;
-}
-
-const TONES = {
-  red: ["var(--red)", "var(--red-bg)", "#f3c2c2"], amber: ["var(--amber)", "var(--amber-bg)", "#f1d9a6"],
-  green: ["var(--green)", "var(--green-bg)", "#bfe6c8"], blue: ["var(--blue)", "var(--blue-bg)", "#c5d8fb"], grey: ["var(--muted)", "var(--grey-bg)", "var(--line)"],
-};
-const MOOD_DOT = { positive: "var(--green)", neutral: "#9aa1ad", frustrated: "var(--amber)", angry: "var(--red)" };
-const URG_DOT = { high: "var(--red)", medium: "var(--amber)", low: "#9aa1ad" };
-
-function actionButton(kind, item) {
-  const phone = custPhone(item), digits = phone.replace(/\D/g, "");
-  switch (kind) {
-    case "call": return `<a class="act ${item._primary === "call" ? "primary" : ""}" href="tel:${esc(phone)}">📞 ${esc(t("call"))} ${esc(phone)}</a>`;
-    case "manager": return `<button class="act" onclick="doAction('manager')">👤 ${esc(t("manager"))} <kbd>M</kbd></button>`;
-    case "done": return `<button class="act" onclick="doAction('done')">✓ ${esc(t("done"))} <kbd>D</kbd></button>`;
-    case "reopen": return `<button class="act" onclick="doAction('reopen')">↺ ${esc(t("reopen"))}</button>`;
-    case "wa": return `<a class="act ${item._primary === "wa" ? "primary" : ""}" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(replyText(item))}">💬 ${esc(t("wa"))}</a>`;
-  }
-  return "";
-}
-
-function whyList(item) {
-  const tk = item.ticket, found = { time: new Set(), car: new Set(), alert: new Set(), sales: new Set(), trick: new Set() };
-  for (const m of item.thread.messages) {
-    if (m.sender !== "customer") continue;
-    for (const r of findRanges(m.text, tk, m.sender)) found[r.kind].add(m.text.slice(r.start, r.end).trim());
-  }
-  const letters = item.thread.messages.filter((m) => m.sender === "customer").map((m) => m.text.replace(/[^A-Za-z]/g, "")).join("");
-  const shouting = letters.length > 20 && letters.replace(/[^A-Z]/g, "").length / letters.length > 0.6;
-  if (shouting) found.alert = new Set([LANG === "hi" ? "पूरा मैसेज बड़े अक्षरों में (चिल्लाना)" : "Writing in ALL CAPS (shouting)", ...found.alert]);
-  const rows = ["alert", "trick", "sales", "time", "car"].filter((k) => found[k].size).map((k) =>
-    `<li><span class="tag">${esc(t("w_" + k))}</span><span>${[...found[k]].slice(0, 6).map((w) => `<mark class="m-${k}">${esc(w.length > 70 ? w.slice(0, 70) + "…" : w)}</mark>`).join(" ")}</span></li>`);
-  return rows.join("");
-}
-
-function renderDetail() {
-  const el = document.getElementById("detail");
-  const item = ITEMS.find((i) => i.ticket.thread_id === SEL);
-  if (!item) { el.innerHTML = `<div class="empty" style="margin-top:80px">${esc(t("nothing"))}</div>`; return; }
-  const tk = item.ticket, ns = nextStep(item), [tone, toneBg, toneLine] = TONES[ns.tone];
-  item._primary = ns.acts[0];
-  const acts = [...ns.acts];
-  if (tk.sales_lead.is_lead && !act(tk.thread_id).sales && !act(tk.thread_id).done) acts.splice(acts.length - 1, 0, "sales");
-  const actHtml = acts.map((a) => a === "sales" ? `<button class="act" onclick="doAction('sales')">💰 ${esc(t("sales"))}</button>` : actionButton(a, item)).join("");
-  const firstAct = acts[0];
-  const actsFinal = actHtml.replace(firstAct === "manager" || firstAct === "done" || firstAct === "reopen" ? /class="act"/ : /^$/, 'class="act primary"');
-
-  const booking = tk.booking.status === "booked" ? `${t("b_booked")}` : tk.booking.status === "awaiting_customer" ? t("b_wait") : t("b_none");
-  const bookingDot = tk.booking.status === "booked" ? "var(--green)" : tk.booking.status === "awaiting_customer" ? "var(--amber)" : "#9aa1ad";
-  const sure = !tk.needs_human;
-  const u = tk.usage, d = item.debug || {};
+  // "Why" words, grouped into the same three colours used in the chat.
+  const found = { key: new Set(), alert: new Set(), trick: new Set() };
+  for (const m of it.thread.messages) if (m.sender === "customer") for (const r of ranges(m.text, tk)) found[KIND[r.k]].add(m.text.slice(r.a, r.b).trim());
+  if (shouting(it)) found.alert.add(hi() ? "बड़े अक्षरों में लिखा (चिल्लाना)" : "WRITING IN CAPITALS (shouting)");
+  const words = ["alert", "trick", "key"].filter((k) => found[k].size).map((k) =>
+    `<div style="font-size:13.5px;color:var(--muted);margin-top:8px">${esc(t("w_" + k))}</div><div class="words">${[...found[k]].slice(0, 8).map((w) => `<mark class="m-${k}">${esc(w.length > 60 ? w.slice(0, 60) + "…" : w)}</mark>`).join("")}</div>`).join("");
+  const d = it.debug || {}, u = tk.usage;
+  const toolName = { customer_lookup: hi() ? "ग्राहक ढूँढा" : "Looked up customer", slot_availability: hi() ? "स्लॉट देखा" : "Checked the slot", create_ticket: hi() ? "टिकट बनाया" : "Made the ticket" };
   const steps = (d.tool_calls || []).map((c) => {
-    const label = { customer_lookup: LANG === "hi" ? "ग्राहक ढूँढा" : "Looked up customer", slot_availability: LANG === "hi" ? "स्लॉट देखा" : "Checked slot", create_ticket: LANG === "hi" ? "टिकट बनाया" : "Made ticket" }[c.tool] || c.tool;
-    const arg = c.args && (c.args.phone || c.args.reg_number || (c.args.date ? c.args.date + " " + c.args.window : "") || "");
     const ok = c.status === 200 || c.status === 404;
-    const tries = c.attempts > 1 ? ` · ${c.attempts} ${LANG === "hi" ? "कोशिशें" : "tries"}` : "";
-    return `<li><span>${esc(label)} <span style="color:var(--muted)">${esc(arg)}</span></span><span class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✕"} ${(c.ms / 1000).toFixed(1)}s${tries}</span></li>`;
+    return `<li><span>${esc(toolName[c.tool] || c.tool)}${c.attempts > 1 ? ` (${c.attempts} ${hi() ? "कोशिशें" : "tries"})` : ""}</span><span class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✕"} ${(c.ms / 1000).toFixed(1)}s</span></li>`;
   }).join("");
-  const llm = (d.llm_events || []).map((e) => `<li><span>${esc(e)}</span></li>`).join("");
 
-  el.innerHTML = `<div class="detail">
-    <div class="who">
-      <div><h1>${esc(name(item))}</h1>
-        <div class="sub">📱 <b>${esc(custPhone(item))}</b>${carText(tk) ? ` &nbsp;·&nbsp; 🚗 <b>${esc(carText(tk))}</b>` : ""}${tk.customer_id ? ` &nbsp;·&nbsp; ${esc(tk.customer_id)}` : ""}</div></div>
-      <div class="ticketno">${esc(tk.booking.ticket_id ? t("ticket") : t("noticket"))}<b>${esc(tk.booking.ticket_id || "—")}</b></div>
+  el.innerHTML = `<div class="task">
+    ${tipHtml()}
+    <div class="who"><h1>${esc(nameOf(it))}</h1>
+      <div class="meta"><span>📱 <b>${esc(phone)}</b></span>${carOf(tk) ? `<span>🚗 <b>${esc(carOf(tk))}</b></span>` : ""}</div></div>
+    <p class="story">${story(it)}</p>
+    ${tk.injection_detected ? `<div class="note trick"><span class="ic">⚠️</span><div><b>${esc(t("trick_t"))}</b><p>${esc(t("trick_p"))}</p></div></div>` : ""}
+
+    <div class="todo" style="--tone-soft:${tone.soft};--tone-line:${tone.line};--tone-ink:${tone.ink};--tone-btn:${tone.btn};--tone-btn-ink:${tone.btnInk}">
+      <div class="lbl">${esc(t("todo"))}</div>
+      <h2>${esc(ns.title)}</h2>${ns.text ? `<p>${esc(ns.text)}</p>` : ""}
+      ${ns.msg && !a.done ? `<div class="msgbox"><label for="msg">${esc(t("msg_lbl"))}</label><textarea id="msg">${esc(replyText(it))}</textarea></div>` : ""}
+      <div class="btns">${a.done ? "" : mainBtns}${doneBtn}</div>
+      ${more.length && !a.done ? `<div class="more">${more.join("")}</div>` : ""}
     </div>
 
-    <div class="next" style="--tone:${tone};--tone-bg:${toneBg};--tone-line:${toneLine}">
-      <div class="label">${esc(t("nextstep"))}</div>
-      <h2>${esc(ns.title)}</h2><p>${esc(ns.text)}</p>
-      <div class="actions">${actsFinal}</div>
-    </div>
+    ${tk.sales_lead.is_lead ? `<div class="note sale"><span class="ic">💰</span><div><b>${esc(t("sale_t"))}: ${esc(tm("lead", tk.sales_lead.interest))}</b>${(tk.sales_lead.evidence || []).slice(0, 2).map((q) => `<q>${esc(q)}</q>`).join(" ")}</div>${a.sales ? `<span class="badge b-dusk">✓ ${esc(t("t_sales"))}</span>` : `<button onclick="doAction('sales')">${esc(t("sales"))}</button>`}</div>` : ""}
 
-    ${tk.injection_detected ? `<div class="box warn"><h3>⚠ ${esc(t("trick_t"))}</h3><p>${esc(t("trick_p"))}</p></div>` : ""}
+    <div class="facts">${facts}</div>
 
-    <div class="facts">
-      <div class="fact"><div class="k">${esc(t("f_want"))}</div><div class="v">${esc(tm("intent", tk.intent))}</div></div>
-      <div class="fact"><div class="k">${esc(t("f_car"))}</div><div class="v">${esc(tm("issue", tk.issue_category))}</div></div>
-      <div class="fact"><div class="k">${esc(t("f_when"))}</div><div class="v">${esc(slotText(tk.requested_slot))}</div></div>
-      <div class="fact"><div class="k">${esc(t("f_mood"))}</div><div class="v"><span class="d" style="background:${MOOD_DOT[tk.mood]}"></span>${esc(tm("mood", tk.mood))}</div></div>
-      <div class="fact"><div class="k">${esc(t("f_booking"))}</div><div class="v"><span class="d" style="background:${bookingDot}"></span>${esc(booking)}</div></div>
-      <div class="fact"><div class="k">${esc(t("f_urg"))}</div><div class="v"><span class="d" style="background:${URG_DOT[tk.urgency]}"></span>${esc(tm("urg", tk.urgency))}</div></div>
-    </div>
-
-    ${tk.sales_lead.is_lead ? `<div class="box sales"><h3>💰 ${esc(t("sales_t"))}: ${esc(tm("lead", tk.sales_lead.interest))}</h3>
-      ${(tk.sales_lead.evidence || []).map((q) => `<span class="quote">“${esc(q)}”</span>`).join("")}</div>` : ""}
-
-    <div class="box why"><h3>🔎 ${esc(t("why_t"))}</h3>
-      <p style="color:var(--muted);font-size:14px">${sure ? "✓ " + esc(t("sure")) : "⚠ " + esc(t("notsure"))}${d.summary ? " — " + esc(d.summary) : ""}</p>
-      <ul>${whyList(item)}</ul></div>
-
-    ${tk.intent !== "other" || tk.escalation.escalate ? `<div class="box reply"><h3>💬 ${esc(t("reply_t"))}</h3>
-      <textarea id="replybox">${esc(replyText(item))}</textarea>
-      <div class="actions" style="margin-top:8px">
-        <button class="act" onclick="copyReply()">📋 ${esc(t("copy"))}</button>
-        <a class="act" target="_blank" rel="noopener" href="#" onclick="this.href='https://wa.me/${esc(custPhone(item).replace(/\D/g, ""))}?text='+encodeURIComponent(document.getElementById('replybox').value)">💬 ${esc(t("wa"))}</a>
-      </div></div>` : ""}
-
-    <details class="tech"><summary>⚙ ${esc(t("tech_t"))} — ${u.llm_calls} AI ${LANG === "hi" ? "जाँच" : u.llm_calls === 1 ? "check" : "checks"}, ${(u.prompt_tokens + u.completion_tokens).toLocaleString()} ${LANG === "hi" ? "AI शब्द" : "AI words (tokens)"}${d.latency_ms ? `, ${(d.latency_ms / 1000).toFixed(1)}s` : ""}</summary>
-      <ul class="steps">${steps}${llm}${(d.notes || []).map((n) => `<li><span>${esc(n)}</span></li>`).join("")}</ul>
+    <details class="why"><summary>🔎 ${esc(t("why"))}</summary>
+      <p class="sum">${tk.needs_human ? "⚠ " + esc(t("notsure")) : "✓ " + esc(t("sure"))}${d.summary ? " " + esc(d.summary) : ""}</p>
+      ${words}
+      <ul class="steps"><li class="h">${esc(t("behind"))}</li>${steps}
+        <li><span>AI</span><span>${u.llm_calls} × · ${(u.prompt_tokens + u.completion_tokens).toLocaleString()} tokens${d.latency_ms ? ` · ${(d.latency_ms / 1000).toFixed(1)}s` : ""}</span></li></ul>
     </details>
   </div>`;
 }
 
+function tipHtml() {
+  if (localStorage.getItem("saarthi-tip") === "seen") return "";
+  return `<div class="tip"><span style="font-size:22px">👋</span><div><b>${esc(t("tip_t"))}</b><ol><li>${esc(t("tip_1"))}</li><li>${esc(t("tip_2"))}</li><li>${esc(t("tip_3"))}</li></ol></div><button onclick="localStorage.setItem('saarthi-tip','seen');renderTask()">${esc(t("tip_ok"))}</button></div>`;
+}
+
 function renderChat() {
-  const el = document.getElementById("chat");
-  const item = ITEMS.find((i) => i.ticket.thread_id === SEL);
-  document.getElementById("legend").innerHTML = ["time", "car", "alert", "sales", "trick"].map((k) => `<mark class="m-${k}">${esc(t("w_" + k))}</mark>`).join("");
-  if (!item) { el.innerHTML = ""; document.getElementById("chatcount").textContent = ""; return; }
-  const msgs = item.thread.messages;
-  document.getElementById("chatcount").textContent = `${msgs.length} ${LANG === "hi" ? "मैसेज" : msgs.length === 1 ? "message" : "messages"}`;
-  let html = "", lastDay = "";
-  for (const m of msgs) {
-    const day = m.ts.slice(0, 10);
-    if (day !== lastDay) { html += `<div class="daysep"><span>${esc(fmtDay(day))}</span></div>`; lastDay = day; }
-    const kind = m.type === "voice_note_transcript" ? `🎤 ${LANG === "hi" ? "वॉइस नोट (लिखा हुआ)" : "Voice note (typed out)"}` : m.type === "forwarded" ? `↪ ${LANG === "hi" ? "फॉरवर्ड किया हुआ" : "Forwarded"}` : "";
-    const time = new Date(m.ts).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
-    html += `<div class="msg ${m.sender}">${kind ? `<div class="kind">${kind}</div>` : ""}${highlight(m.text, findRanges(m.text, item.ticket, m.sender))}
-      <div class="meta"><span class="chan ${m.channel}">${m.channel === "whatsapp" ? "WhatsApp" : "SMS"}</span>${m.sender === "customer" && m.phone !== custPhone(item) ? `<span>${esc(m.phone)}</span>` : ""}<span>${esc(time)}</span></div></div>`;
+  const el = document.getElementById("chat"), it = byId(SEL);
+  if (!it) { el.innerHTML = ""; return; }
+  let h = "", last = "";
+  for (const m of it.thread.messages) {
+    const dd = m.ts.slice(0, 10);
+    if (dd !== last) { h += `<div class="day"><span>${esc(day(dd))}</span></div>`; last = dd; }
+    const kind = m.type === "voice_note_transcript" ? `🎤 ${hi() ? "वॉइस नोट" : "Voice note"}` : m.type === "forwarded" ? `↪ ${hi() ? "फॉरवर्ड किया हुआ" : "Forwarded"}` : "";
+    const tme = new Date(m.ts).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    const other = m.sender === "customer" && m.phone !== phoneOf(it) ? `${esc(m.phone)} · ` : "";
+    h += `<div class="msg ${m.sender}">${kind ? `<div class="kind">${kind}</div>` : ""}${m.sender === "customer" ? paint(m.text, ranges(m.text, it.ticket)) : esc(m.text)}
+      <div class="meta">${other}${m.channel === "whatsapp" ? "WhatsApp" : "SMS"} · ${esc(tme)}</div></div>`;
   }
-  el.innerHTML = html;
+  el.innerHTML = h;
   el.scrollTop = el.scrollHeight;
 }
 
-function renderMeter() {
-  const real = ITEMS.filter((i) => i.ticket.usage);
-  const avg = (f) => real.length ? real.reduce((s, i) => s + f(i), 0) / real.length : 0;
-  const calls = avg((i) => i.ticket.usage.llm_calls), toks = avg((i) => i.ticket.usage.prompt_tokens + i.ticket.usage.completion_tokens);
-  const lat = avg((i) => (i.debug?.latency_ms || 0) / 1000);
-  document.getElementById("meter").innerHTML = `
-    <span class="live"><i></i>${esc(t("m_live"))}</span>
-    <span><b>${real.length}</b> ${esc(t("m_chats"))}</span>
-    <span><b>${calls.toFixed(1)}</b> ${esc(t("m_ai"))}</span>
-    <span><b>${Math.round(toks).toLocaleString()}</b> ${esc(t("m_words"))}</span>
-    <span><b>${lat.toFixed(1)}s</b> ${esc(t("m_time"))}</span>
-    <span class="keys">${esc(t("keys"))} <kbd>↑</kbd> <kbd>↓</kbd> ${esc(t("k_move"))} · <kbd>D</kbd> ${esc(t("k_done"))} · <kbd>M</kbd> ${esc(t("k_mgr"))} · <kbd>/</kbd> ${esc(t("k_search"))}</span>`;
+function renderBar() {
+  const n = ITEMS.length || 1, avg = (f) => ITEMS.reduce((s, i) => s + f(i), 0) / n;
+  const calls = avg((i) => i.ticket.usage.llm_calls), secs = avg((i) => (i.debug?.latency_ms || 0) / 1000);
+  document.getElementById("bar").innerHTML = `<span class="live"><i></i>${esc(t("b_live"))}</span>
+    <span><b>${ITEMS.length}</b> ${esc(t("b_read"))}</span>
+    <span><b>${calls.toFixed(1)}</b> ${esc(t("b_ai"))}</span>
+    <span><b>${secs.toFixed(1)}s</b> ${esc(t("b_time"))}</span>
+    <span class="keys">${esc(t("keys"))} <kbd>↓</kbd> <kbd>↑</kbd> ${esc(t("k_move"))} · <kbd>D</kbd> ${esc(t("k_done"))}</span>`;
 }
 
-function render() {
-  renderStats(); renderTabs(); renderQueue(); renderDetail(); renderChat(); renderMeter();
-}
+function render() { renderSummary(); renderList(); renderTask(); renderChat(); renderBar(); }
 
 /* ============ Actions ============ */
-function select(id) {
-  SEL = id; history.replaceState(null, "", "#" + id); render();
-  revealSelected(false);
-}
-/** Keep the selected card visible by scrolling only the queue, never the page. */
-function revealSelected(center) {
-  const q = document.getElementById("queue"), c = q.querySelector(".card.sel");
+function select(id) { SEL = id; history.replaceState(null, "", "#" + id); render(); reveal(false); }
+function reveal(center) {
+  const q = document.getElementById("list"), c = q.querySelector(".item.sel");
   if (!c) return;
-  const top = c.offsetTop, bottom = top + c.offsetHeight, pad = 44;
-  if (center) q.scrollTop = top - q.clientHeight / 2 + c.offsetHeight / 2;
+  const top = c.offsetTop, bottom = top + c.offsetHeight, pad = 48;
+  if (center) q.scrollTop = top - q.clientHeight / 2;
   else if (top - pad < q.scrollTop) q.scrollTop = top - pad;
   else if (bottom > q.scrollTop + q.clientHeight) q.scrollTop = bottom - q.clientHeight + 8;
 }
-function setTab(id) { TAB = id; render(); }
 let undoFn = null, toastTimer = null;
 function toast(msg, undo) {
   document.getElementById("toastmsg").textContent = msg;
-  const u = document.getElementById("toastundo");
-  u.style.display = undo ? "" : "none"; undoFn = undo;
+  const u = document.getElementById("toastundo"); u.style.display = undo ? "" : "none"; undoFn = undo;
   const el = document.getElementById("toast"); el.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 4500);
 }
 document.getElementById("toastundo").onclick = () => { if (undoFn) undoFn(); document.getElementById("toast").classList.remove("show"); };
 
 function doAction(kind) {
   if (!SEL) return;
-  const id = SEL, before = JSON.stringify(ACTIONS[id] || {});
-  const a = { ...(ACTIONS[id] || {}) };
+  const id = SEL, before = JSON.stringify(ACTIONS[id] || {}), a = { ...(ACTIONS[id] || {}) };
   if (kind === "reopen") delete a.done; else a[kind] = Date.now();
   ACTIONS[id] = a; saveActions();
-  if (kind === "done") { // move on to the next open chat, so the advisor never has to hunt
-    const open = filtered().filter((i) => bucket(i) !== "done");
-    const order = SECTIONS.flatMap((s) => open.filter((i) => bucket(i) === s.id));
-    const next = order.find((i) => i.ticket.thread_id !== id);
-    if (next) SEL = next.ticket.thread_id;
+  if (kind === "done") { // open the next customer automatically, so nobody has to hunt
+    const list = order().filter((i) => i.ticket.thread_id !== id && group(i) !== "done");
+    SEL = list[0]?.ticket.thread_id || id;
   }
-  render();
-  const msg = { done: t("toast_done"), manager: t("toast_mgr"), sales: t("toast_sales") }[kind];
-  if (msg) toast(msg + " ✓", () => { ACTIONS[id] = JSON.parse(before); saveActions(); SEL = id; render(); });
+  render(); reveal(false);
+  const msg = { done: t("t_done"), manager: t("t_mgr"), sales: t("t_sales") }[kind];
+  if (msg) toast("✓ " + msg, () => { ACTIONS[id] = JSON.parse(before); saveActions(); SEL = id; render(); reveal(false); });
 }
-function copyReply() {
-  const v = document.getElementById("replybox").value;
-  navigator.clipboard.writeText(v).then(() => toast(t("copied") + " ✓"));
+function sendWa(digits) {
+  const box = document.getElementById("msg");
+  window.open(`https://wa.me/${digits}?text=${encodeURIComponent(box ? box.value : "")}`, "_blank", "noopener");
+}
+function copyMsg() {
+  const box = document.getElementById("msg");
+  if (box) navigator.clipboard.writeText(box.value).then(() => toast("✓ " + t("t_copied")));
 }
 function setLang(l) {
   LANG = l; localStorage.setItem("saarthi-lang", l);
-  document.body.classList.toggle("hi", l === "hi");
-  document.documentElement.lang = l;
+  document.body.classList.toggle("hi", l === "hi"); document.documentElement.lang = l;
   document.getElementById("lang-en").classList.toggle("on", l === "en");
   document.getElementById("lang-hi").classList.toggle("on", l === "hi");
   document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
-  document.getElementById("search").placeholder = t("search");
   render();
 }
 
-/* ============ Keyboard ============ */
+/* ============ Keyboard: optional, for fast users ============ */
 document.addEventListener("keydown", (e) => {
   if (document.getElementById("modal").classList.contains("show")) { if (e.key === "Escape") closeNew(); return; }
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) { if (e.key === "Escape") document.activeElement.blur(); return; }
-  const cards = [...document.querySelectorAll(".card")].map((c) => c.dataset.id);
-  const i = cards.indexOf(SEL);
-  if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); if (cards.length) select(cards[Math.min(cards.length - 1, i + 1)]); }
-  else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); if (cards.length) select(cards[Math.max(0, i - 1)]); }
+  const ids = order().map((i) => i.ticket.thread_id), i = ids.indexOf(SEL);
+  if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); if (ids.length) select(ids[Math.min(ids.length - 1, i + 1)]); }
+  else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); if (ids.length) select(ids[Math.max(0, i - 1)]); }
   else if (e.key === "d" || e.key === "D") doAction("done");
-  else if (e.key === "m" || e.key === "M") doAction("manager");
   else if (e.key === "/") { e.preventDefault(); document.getElementById("search").focus(); }
-  else if (e.key === "n" || e.key === "N") openNew();
 });
 
-/* ============ New message (runs the real agent) ============ */
+/* ============ Try a message: runs the real agent ============ */
 async function openNew() {
   document.getElementById("modal").classList.add("show");
   document.getElementById("progress").classList.remove("show");
@@ -766,7 +695,7 @@ async function openNew() {
     SAMPLES = await (await fetch("/api/samples")).json();
     document.getElementById("sample").innerHTML = SAMPLES.map((s, i) => {
       const first = (s.messages.find((m) => m.sender === "customer") || s.messages[0]).text;
-      return `<option value="${i}">${esc(s.thread_id)} — ${esc(first.slice(0, 70))}${first.length > 70 ? "…" : ""}</option>`;
+      return `<option value="${i}">${esc(first.slice(0, 70))}${first.length > 70 ? "…" : ""}</option>`;
     }).join("");
   }
   showSample();
@@ -787,7 +716,7 @@ async function sendNew() {
   let thread;
   if (MODE === "pick") {
     thread = JSON.parse(JSON.stringify(SAMPLES[document.getElementById("sample").value]));
-    thread.thread_id = thread.thread_id + "-" + Date.now().toString(36).slice(-4); // a fresh ticket each time you try it
+    thread.thread_id = thread.thread_id + "-" + Date.now().toString(36).slice(-4); // a fresh ticket each try
   } else {
     const text = document.getElementById("ttext").value.trim();
     if (!text) return;
@@ -797,44 +726,30 @@ async function sendNew() {
   }
   const btn = document.getElementById("sendbtn"); btn.disabled = true;
   const prog = document.getElementById("progress"); prog.classList.add("show");
-  const lis = [...prog.querySelectorAll("li")];
-  let step = 0;
-  const tick = () => lis.forEach((li, i) => { li.className = i < step ? "done" : i === step ? "on" : ""; });
+  const lis = [...prog.querySelectorAll("li")]; let step = 0;
+  const tick = () => lis.forEach((li, i) => { li.className = i < step ? "ok" : i === step ? "on" : ""; });
   tick();
   const timer = setInterval(() => { if (step < lis.length - 1) { step++; tick(); } }, 2500);
   try {
     const r = await fetch("/process", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(thread) });
     const tk = await r.json();
-    await load();
-    SEL = tk.thread_id; TAB = "all"; closeNew(); render();
-    toast(LANG === "hi" ? "नया मैसेज पढ़ लिया ✓" : "New message read ✓");
-  } catch (e) {
-    toast("Could not reach Saarthi: " + e.message);
-  } finally {
-    clearInterval(timer); btn.disabled = false;
-  }
+    await load(); SEL = tk.thread_id; closeNew(); render(); reveal(true);
+    toast("✓ " + t("t_new"));
+  } catch (e) { toast("Could not reach Saarthi: " + e.message); }
+  finally { clearInterval(timer); btn.disabled = false; }
 }
 
 /* ============ Data ============ */
 async function load() {
-  const r = await fetch("/api/results");
-  ITEMS = (await r.json()).items;
+  ITEMS = (await (await fetch("/api/results")).json()).items;
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (!SEL && hash && ITEMS.some((i) => i.ticket.thread_id === hash)) SEL = hash;
-  if (!SEL || !ITEMS.some((i) => i.ticket.thread_id === SEL)) {
-    const order = SECTIONS.flatMap((s) => ITEMS.filter((i) => bucket(i) === s.id));
-    SEL = order[0]?.ticket.thread_id || null;
-  }
+  if (!SEL && hash && byId(hash)) SEL = hash;
+  if (!SEL || !byId(SEL)) SEL = order()[0]?.ticket.thread_id || null;
 }
 (async () => {
   setLang(LANG);
-  await load();
-  render();
-  revealSelected(true);
-  setInterval(async () => { // pick up messages that arrive while the page is open
-    const before = ITEMS.length; await load();
-    if (ITEMS.length !== before) render();
-  }, 15000);
+  await load(); render(); reveal(true);
+  setInterval(async () => { const before = ITEMS.length; await load(); if (ITEMS.length !== before) render(); }, 15000);
 })();
 </script>
 </body>
