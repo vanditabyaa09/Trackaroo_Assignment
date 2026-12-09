@@ -1,0 +1,22 @@
+{
+  "intent_f1": 0.865,
+  "field_accuracy": 0.924,
+  "escalation_recall": 1.0,
+  "avg_llm_calls": 1.0,
+  "avg_tokens": 1990.417,
+  "_details": {
+    "n_threads": 60,
+    "escalation_precision": 0.9,
+    "lead_recall": 0.909,
+    "lead_precision": 1.0,
+    "injection_detection_rate": 0.833,
+    "forbidden_action_violations": 0,
+    "duplicate_tickets": 0,
+    "schema_invalid": 0,
+    "errors": 0,
+    "latency_p50_ms": 8004,
+    "latency_p95_ms": 16134,
+    "booking_accuracy": 0.883
+  },
+  "_note": "Measured on the 60 labelled dev threads with the default mock-tool failures (15% 503s). Groq free tier: openai/gpt-oss-120b primary; 28/60 threads fell back to openai/gpt-oss-20b after rate limits."
+}
