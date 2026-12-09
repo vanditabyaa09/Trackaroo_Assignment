@@ -18,9 +18,10 @@ services:
         required: false
     environment:
       MOCK_TOOLS_URL: http://mock-tools:8081
+      # Defaults are the models we chose and measured; anything set in the shell or .env wins.
       LLM_PROVIDER: ${LLM_PROVIDER:-groq}
-      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-120b}
       LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
+      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-openai/gpt-oss-20b,qwen/qwen3.8-27b}
     depends_on:
       - mock-tools
