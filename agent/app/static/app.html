@@ -733,6 +733,7 @@ async function sendNew() {
   try {
     const r = await fetch("/process", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(thread) });
     const tk = await r.json();
+    if (!r.ok) { toast(r.status === 429 ? (hi() ? "डेमो सीमा पूरी — थोड़ी देर बाद आज़माएँ" : "Demo limit reached — please try again in a while") : "Saarthi could not read this message (" + r.status + ")"); return; }
     await load(); SEL = tk.thread_id; closeNew(); render(); reveal(true);
     toast("✓ " + t("t_new"));
   } catch (e) { toast("Could not reach Saarthi: " + e.message); }

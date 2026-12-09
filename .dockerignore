@@ -1,0 +1,8 @@
+# Keeps secrets and local clutter out of `docker build -f deploy/Dockerfile .`
+.env
+.venv
+.git
+eval/outputs
+**/__pycache__
+ai-logs
+INTERNSHIP_PREP.md

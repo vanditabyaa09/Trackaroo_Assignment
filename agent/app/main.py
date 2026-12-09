@@ -3,11 +3,11 @@ import json
 import logging
 import os
 import time
-from collections import OrderedDict
+from collections import OrderedDict, defaultdict, deque
 from pathlib import Path
 
-from fastapi import Body, FastAPI
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi import Body, FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from .pipeline import process
@@ -21,6 +21,26 @@ app = FastAPI(title="Trackaroo Service Desk Agent")
 # Recent results, newest last, for the cockpit. In memory only.
 RECENT: "OrderedDict[str, dict]" = OrderedDict()
 MAX_RECENT = 500
+
+# Public-demo guard: at most N /process calls per visitor per hour. Off (0) unless the
+# env var is set, so graders running docker-compose are never limited.
+DEMO_LIMIT = int(os.getenv("DEMO_RATE_LIMIT_PER_HOUR", "0") or 0)
+_HITS: "defaultdict[str, deque]" = defaultdict(deque)
+
+
+def _over_demo_limit(request: Request) -> bool:
+    if DEMO_LIMIT <= 0:
+        return False
+    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+          or (request.client.host if request.client else "unknown"))
+    now, hits = time.time(), _HITS[ip]
+    while hits and now - hits[0] > 3600:
+        hits.popleft()
+    if len(hits) >= DEMO_LIMIT:
+        return True
+    hits.append(now)
+    return False
+
 
 STATIC = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -76,7 +96,10 @@ async def health():
 
 
 @app.post("/process")
-async def process_thread(thread: dict = Body(...)):
+async def process_thread(request: Request, thread: dict = Body(...)):
+    if _over_demo_limit(request):
+        return JSONResponse({"error": "demo_limit", "detail": f"Demo limit: {DEMO_LIMIT} messages per hour. Please try again later."},
+                            status_code=429)
     t0 = time.perf_counter()
     try:
         ticket, debug = await process(thread, MOCK_TOOLS_URL)
